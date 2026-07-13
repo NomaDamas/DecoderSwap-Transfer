@@ -1,0 +1,1 @@
+A falsification protocol that measures whether team coordination lives in the learned representation or an external assignment solver, then tests whether that structure survives frozen transfer to a different sequential environment against shuffled-source controls.

@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2026}
+\usepackage{amsmath}
+
+\IfFileExists{tables/results_v2_macros.tex}{\input{tables/results_v2_macros.tex}}{
+  \newcommand{\TransportLarge}{TBD}
+  \newcommand{\PMALarge}{TBD}
+  \newcommand{\TransportJoint}{TBD}
+  \newcommand{\PMAJoint}{TBD}
+  \newcommand{\SetHungJoint}{TBD}
+  \newcommand{\JointTransportDelta}{TBD}
+  \newcommand{\JointTransportLow}{TBD}
+  \newcommand{\JointTransportHigh}{TBD}
+  \newcommand{\JointSetHungDelta}{TBD}
+  \newcommand{\JointSetHungLow}{TBD}
+  \newcommand{\JointSetHungHigh}{TBD}
+}
+
+\icmltitlerunning{DecoderSwap-Transfer}
+
+\begin{document}
+\twocolumn[
+\icmltitle{DecoderSwap-Transfer: A Falsification Protocol Separating Learned\\
+Team Coordination from External Assignment Solvers}
+\icmltitlerunning{DecoderSwap-Transfer}
+\begin{icmlauthorlist}
+  \icmlauthor{MinseongJin}{independent}
+\end{icmlauthorlist}
+\icmlaffiliation{independent}{Independent Researcher}
+\icmlcorrespondingauthor{MinseongJin}{developerminsing@gmail.com}
+\icmlkeywords{multi-agent learning, set representation, assignment, compositional generalization}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Policies for variable-size teams are routinely evaluated with an external
+structured decoder, such as a Hungarian matcher applied to model scores. This
+practice cannot distinguish a representation that has internalized coordination
+from one whose collisions the solver silently repairs. We introduce
+\emph{DecoderSwap-Transfer}, a falsification-oriented evaluation protocol with
+four tests: decoder swaps between independent, soft-transport, and
+exact-matching decoding measure how much utility an external solver adds;
+shortcut removal deletes task-type features under held-out team-configuration
+shifts; a frozen encoder must survive transfer to a materially different
+sequential partial-observation environment; and shuffled-source plus capability
+interventions separate transferred structure from generic warm starts.
+Instantiated on an exact-assignment diagnostic, a transport-normalized set
+policy reaches \TransportJoint{} oracle-normalized joint-shift utility under
+independent decoding versus \PMAJoint{} for validation-selected PMA, exceeds
+Set+Hungarian by \JointSetHungDelta{} (five-seed paired bootstrap
+$[\JointSetHungLow,\JointSetHungHigh]$), and cuts the decoder-reliance gap to
+0.056 versus 0.182 for generic set attention. In the sequential environment,
+the frozen encoder improves oracle-relative return by 0.82 over scratch and
+1.01 over shuffled transfer, though absolute completion stays below 0.08. The
+contribution is the protocol and its empirical diagnosis; Sinkhorn
+normalization and capability conditioning are prior art.
+\end{abstract}
+
+\input{sections/motivation}
+\input{sections/diagnostic}
+\input{sections/method}
+\input{sections/results}
+\input{sections/limitations}
+\input{impact_statement}
+
+{\small
+\bibliography{references}
+\bibliographystyle{icml2026}
+}
+\clearpage
+\appendix
+\input{appendix}
+\input{checklist}
+\end{document}

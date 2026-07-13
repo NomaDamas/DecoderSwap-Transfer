@@ -1,0 +1,79 @@
+\section{Results}
+\paragraph{Generalization without a matching decoder (T2).}
+Table~\ref{tab:main} shows the transport policy has the highest mean
+independent-decoder utility on every split: \TransportLarge{} on unseen larger
+teams versus \PMALarge{} for validation-selected PMA, and \TransportJoint{}
+versus \PMAJoint{} under joint shift. The paired joint difference is
+\JointTransportDelta{} with a descriptive five-seed bootstrap interval
+$[\JointTransportLow,\JointTransportHigh]$. Figure~\ref{fig:profile} profiles
+independent-decoder utility and the swap gain across all shifts.
+
+\begin{table}[t]
+\caption{Decoder swap. Gap is Hungarian minus independent utility; smaller
+means less benefit from this Hungarian swap.}
+\label{tab:decoder}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\columnwidth}{!}{%
+\IfFileExists{tables/decoder_v2_table.tex}{\input{tables/decoder_v2_table.tex}}{\textbf{Results pending.}}}
+\end{table}
+
+\paragraph{Decoder reliance (T1).}
+On joint OOD (Table~\ref{tab:decoder}), the reliance gap is 0.056 for the
+transport policy, 0.137 for PMA, and 0.182 for generic set attention: the
+generic baselines outsource a large share of their reported coordination to
+the external solver. Transport independent decoding also exceeds Set+Hungarian
+by \JointSetHungDelta{} on this split (descriptive interval
+$[\JointSetHungLow,\JointSetHungHigh]$), but the same comparison is
+inconclusive on Size-L (paired mean $-0.000$, interval $[-0.011,+0.015]$), so
+we claim reduced decoder dependence plus one joint-split result, not universal
+superiority over structured decoding. The transport model's joint collision
+rate is 0.050 versus 0.148 for generic set attention. External Sinkhorn
+occasionally exceeds Hungarian in oracle utility (e.g., 0.934 versus 0.857 for
+Set on joint OOD), consistent with learned-score/oracle mismatch; the dominant
+cause is not identified.
+
+\begin{table}[t]
+\caption{Joint-OOD capability tests. Corrupted observations use original truth;
+relabeled counterfactuals recompute the oracle after capability noise.}
+\label{tab:intervention}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\IfFileExists{tables/intervention_v2_table.tex}{\input{tables/intervention_v2_table.tex}}{\textbf{Results pending.}}
+\end{table}
+
+\paragraph{Capability interventions (T4b).}
+Table~\ref{tab:intervention} separates input corruption from the relabeled
+counterfactual. Under joint OOD the transport policy drops from 0.909 to 0.852
+under corruption and holds 0.923 in the relabeled world. These are stress
+tests, not causal representation discovery. The primary experiment removes
+task-type one-hot features throughout; an older one-hot run is retained as
+historical evidence but is not a matched ablation.
+
+\paragraph{Sequential transfer (T3, T4a).}
+A transport-pretrained encoder is frozen, fine-tuned, or shuffled before
+low-data imitation in Environment~B; matched scratch and no-capability
+controls use the same downstream policy. Over five paired seeds
+(Table~\ref{tab:sequential}), frozen transfer improves held-out oracle-return
+ratio over scratch by 0.82 (descriptive paired bootstrap $[0.41,1.22]$) and
+over shuffled transfer by 1.01 $[0.64,1.39]$; fine-tuned transfer improves
+over scratch by 0.70 $[0.01,1.40]$. The shuffled control failing to match
+frozen transfer is what licenses calling this reused structure rather than a
+warm start. Absolute held-out completion remains 0.052 (frozen) and 0.071
+(fine-tuned) versus 0.036 from scratch, so this is a transfer signal, not a
+solved environment. Notably, the no-capability control attains the highest
+action accuracy (0.581) with the worst return ($-10.36$): imitation accuracy
+is not a proxy for return here.
+
+\begin{table}[t]
+\caption{Held-out sequential Environment B means over five seeds. Return ratio
+is mean policy return divided by the absolute mean oracle return and may be
+negative.}
+\label{tab:sequential}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{tables/sequential_transfer_table.tex}}
+\end{table}

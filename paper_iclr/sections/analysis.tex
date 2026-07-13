@@ -1,0 +1,58 @@
+\section{What the Protocol Reveals}
+
+\subsection{Coordination attribution is not system attribution}
+
+DecoderSwap-Transfer does not declare external solvers undesirable. The full
+pipeline may be the correct deployed system. Instead, the protocol limits a
+scientific statement: if independent decoding collapses while Hungarian
+decoding succeeds, the experiment supports the pipeline's utility but not the
+claim that the learned score map internalized one-to-one coordination.
+
+\subsection{Why decoder swaps need transfer controls}
+
+A low reliance gap on IID data can arise from memorized score patterns. Frozen
+configuration shifts test whether the output structure survives novel team and
+task combinations. Cross-environment transfer asks a harder question: whether
+the encoder contains reusable information after the observation and action
+interface changes. Shuffled-source transfer is essential because a pretrained
+initialization can help optimization even when its semantic structure is
+destroyed.
+
+\subsection{Pass/fail interpretation}
+
+\begin{table}[t]
+\caption{Alternative explanations targeted by DecoderSwap-Transfer.}
+\label{tab:falsification}
+\centering
+\small
+\begin{tabular}{p{0.19\textwidth}p{0.29\textwidth}p{0.38\textwidth}}
+\toprule
+Test & Alternative explanation & Evidence required \\
+\midrule
+Decoder swap & Solver repairs collisions & High independent utility and low
+$\Delta_{\mathrm{H-I}}$ \\
+Frozen shifts & IID memorization or leakage & Effect survives fixed OOD splits
+without test-conditioned selection \\
+Frozen transfer & Source-only representation & Frozen encoder improves matched
+scratch downstream \\
+Shuffled control & Generic warm start & Frozen transfer exceeds shuffled-source
+transfer \\
+Capability tests & Input shortcut or insensitivity & Corruption and relabeling
+produce distinguishable, correctly scoped effects \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The current evidence passes the decoder-reliance and shortcut tests and
+supports a narrow paired transfer signal. It does not pass a stronger
+``downstream problem solved'' criterion. This separation prevents a positive
+relative effect from being inflated into a broad capability claim.
+
+\subsection{Potential scope}
+
+The attribution problem appears whenever learned scores are followed by
+matching, planning, search, or safety repair. Candidate domains include robot
+task allocation, fleet logistics, drone teams, and sports-role assignment.
+The present experiments establish only a synthetic diagnostic and sequential
+stress test; domain-specific deployment claims require experiments in those
+domains.

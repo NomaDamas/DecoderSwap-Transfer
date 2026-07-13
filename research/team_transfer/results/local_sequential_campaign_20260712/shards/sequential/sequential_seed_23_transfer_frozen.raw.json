@@ -1,0 +1,209 @@
+{
+  "device": "cpu",
+  "methods": [
+    "transfer_frozen"
+  ],
+  "output_schema_version": "sequential_transfer_v1",
+  "quick": false,
+  "results": [
+    {
+      "heldout_split_seed": 23013,
+      "metadata": {
+        "frozen_backbone": true,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "transfer_frozen",
+        "shuffled_source_control": false
+      },
+      "method": "transfer_frozen",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7556329965591431,
+          "episode_return": 0.14688892662525177,
+          "failure_count": 3.3333332538604736,
+          "loss": 0.7183050513267517,
+          "replacement_count": 2.6458332538604736,
+          "task_completion": 0.2204861044883728
+        },
+        "train": {
+          "action_accuracy": 0.7309573888778687,
+          "episode_return": 0.015331457369029522,
+          "failure_count": 2.4270832538604736,
+          "loss": 0.7361263632774353,
+          "replacement_count": 1.9791666269302368,
+          "task_completion": 0.1519097238779068
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.5446009389671361,
+          "episode_return": -3.1216838359832764,
+          "failure_count": 1.53125,
+          "normalized_return": -8.47608470916748,
+          "oracle_return": 0.3682931363582611,
+          "replacement_count": 0.9375,
+          "task_completion": 0.05069444701075554
+        },
+        "train": {
+          "action_accuracy": 0.48326210826210825,
+          "episode_return": -1.7681326866149902,
+          "failure_count": 1.375,
+          "normalized_return": -15.178962707519531,
+          "oracle_return": -0.11648573726415634,
+          "replacement_count": 1.0416666269302368,
+          "task_completion": 0.1128472313284874
+        }
+      },
+      "seed": 23,
+      "source_pretrain": {
+        "validation_action_accuracy": 0.7569767236709595,
+        "validation_loss": 0.7476480603218079
+      },
+      "train_split_seed": 23011,
+      "trainable_parameter_count": 51144
+    }
+  ],
+  "seeds": [
+    23
+  ],
+  "sequential_config": {
+    "batch_size": 32,
+    "epochs": 10,
+    "eval_episodes": 96,
+    "hidden": 64,
+    "learning_rate": 0.002,
+    "train_episodes": 320,
+    "weight_decay": 0.0001
+  },
+  "source_config": {
+    "batch_size": 128,
+    "epochs": 10,
+    "hidden": 64,
+    "learning_rate": 0.002,
+    "train_examples": 768,
+    "validation_examples": 192
+  },
+  "split_signature": {
+    "heldout": {
+      "agent_range": [
+        5,
+        8
+      ],
+      "failure_bias": 0.09,
+      "hidden_probability": 0.55,
+      "horizon": 7,
+      "name": "heldout",
+      "programs": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    "train": {
+      "agent_range": [
+        3,
+        7
+      ],
+      "failure_bias": 0.03,
+      "hidden_probability": 0.35,
+      "horizon": 6,
+      "name": "train",
+      "programs": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    }
+  },
+  "summary": {
+    "transfer_frozen": {
+      "mean_heldout_normalized_return": -8.47608470916748,
+      "mean_train_normalized_return": -15.178962707519531,
+      "std_heldout_normalized_return": 0.0
+    }
+  }
+}

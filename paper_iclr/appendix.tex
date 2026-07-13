@@ -1,0 +1,33 @@
+\section{Reproduction Details}
+The primary run uses seeds 11, 23, 37, 41, and 53. Each trainable method selects
+from hidden widths 48/64/96, learning rates
+$3{\times}10^{-3}/2{\times}10^{-3}/10^{-3}$, and 24/32/40 epochs using a
+separate IID validation set. PMA additionally selects query count from 2/4/8.
+Training uses 1,600 examples, validation 400, and each fixed test split 500.
+
+\begin{verbatim}
+python -m research.team_transfer.run_experiments \
+  --device cpu --no-task-one-hot \
+  --methods set_transformer pma_2 pma_4 pma_8 \
+            transport_set \
+  --seeds 11 23 37 41 53 \
+  --output raw_results_v5_auditable_noonehot.json
+\end{verbatim}
+
+Every reported number is generated from the retained raw JSON, whose recorded
+execution provenance is a local CPU run
+(\texttt{execution\_provenance.label = local-cpu-fallback}, 25/25 shards). A
+parallel multi-GPU launcher that shards each seed/method pair and retains
+per-shard logs plus all winning and losing validation candidates is included;
+a completed remote run of it could not be retrieved before its endpoint closed
+and is not cited as provenance. Tables, figures, and macros are generated from
+the merged raw JSON by \texttt{research.team\_transfer.analyze\_v2}.
+
+\section{Sequential Environment B}
+Environment B uses variable team sizes, partial task visibility, a recurrent
+horizon, task-slot plus scan/stabilize/idle actions, and stochastic failure with
+replacement. Five seeds compare frozen transfer, fine-tuned transfer, shuffled
+source weights, scratch, and no-capability training. The local CPU campaign
+stores one validated shard per method and seed (25 total) plus a manifest,
+per-shard logs, and a SHA256-checksummed bundle; paired analyses are generated
+by \texttt{research.team\_transfer.analyze\_sequential}.

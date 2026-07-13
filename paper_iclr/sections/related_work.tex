@@ -1,0 +1,43 @@
+\section{Related Work and Claim Boundary}
+
+\paragraph{Permutation-invariant team representations.}
+Deep Sets and Set Transformer/PMA provide the symmetry required to process
+unordered, variable-size collections
+\citep{zaheer2017deepsets,lee2019settransformer}. Permutation invariance does not
+by itself prevent multiple agents from selecting the same task. Our protocol
+measures whether collision-aware coordination survives when a structured
+decoder is removed.
+
+\paragraph{Differentiable matching and optimization layers.}
+Gumbel-Sinkhorn, OptNet, and differentiable black-box solvers show how
+optimization structure can be integrated with learning
+\citep{mena2018gumbelsinkhorn,amos2017optnet,vlastelica2020differentiation}.
+Decision-focused learning similarly trains predictions for downstream
+decisions rather than predictive accuracy alone
+\citep{wilder2019melding,mandi2023decisionfocused}. These methods motivate
+learning through structured decisions. We ask a complementary attribution
+question: after a model is trained, how much of the reported coordination is
+already present in its outputs, and how much is added by a particular decoder?
+
+\paragraph{Dynamic and heterogeneous teams.}
+COPA addresses dynamic team composition with a coach
+\citep{liu2021copa}; HARL and mean-field approaches study heterogeneous or
+large populations
+\citep{zhong2023harl,yang2018meanfield,li2021permutation}. CASH uses
+capability-aware shared hypernetworks for unseen agents and teams
+\citep{fu2025cash}. Capability conditioning, shared weight generation, and
+dynamic teams are therefore not our novelty.
+
+\paragraph{Compositional generalization.}
+Environment generation and compositional RL examine behavior under unseen task
+combinations \citep{gur2022compositional}. Our held-out configuration shifts
+serve a narrower role: they prevent a decoder-reliance result from being
+explained solely by IID memorization.
+
+\paragraph{Claim boundary.}
+No individual component---Sinkhorn normalization, set attention, latent
+queries, capability conditioning, or Hungarian matching---is claimed as new.
+The contribution is the conjunction of decoder attribution, frozen
+configuration shifts, cross-environment transfer, and destructive controls
+with explicit falsification semantics. The transport-normalized policy is a
+demonstration instance, not a claimed new matching algorithm.

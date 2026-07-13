@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{iclr2026_conference,times}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{hidelinks}
+
+\IfFileExists{tables/results_v2_macros.tex}{\input{tables/results_v2_macros.tex}}{
+  \newcommand{\TransportLarge}{TBD}
+  \newcommand{\PMALarge}{TBD}
+  \newcommand{\TransportJoint}{TBD}
+  \newcommand{\PMAJoint}{TBD}
+  \newcommand{\SetHungJoint}{TBD}
+  \newcommand{\JointTransportDelta}{TBD}
+  \newcommand{\JointTransportLow}{TBD}
+  \newcommand{\JointTransportHigh}{TBD}
+  \newcommand{\JointSetHungDelta}{TBD}
+  \newcommand{\JointSetHungLow}{TBD}
+  \newcommand{\JointSetHungHigh}{TBD}
+}
+
+\title{DecoderSwap-Transfer: Falsifying Coordination Claims\\
+Under External Assignment Repair}
+
+% The submission PDF remains anonymous while \iclrfinalcopy is commented.
+\author{Anonymous Authors}
+
+%\iclrfinalcopy
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Team policies are often evaluated after a structured decoder repairs their
+raw decisions. Final utility then conflates coordination represented by the
+policy with feasibility supplied by the decoder. We introduce
+\emph{DecoderSwap-Transfer}, a falsification-oriented evaluation protocol that
+tests a representation through decoder swaps, shortcut removal under held-out
+team configurations, frozen transfer to a materially different sequential
+environment, and destructive shuffled-source and capability interventions.
+On an exact-assignment diagnostic, a transport-normalized set policy reaches
+\TransportJoint{} oracle-normalized joint-shift utility under independent
+decoding versus \PMAJoint{} for validation-selected PMA, exceeds
+Set+Hungarian by \JointSetHungDelta{} (five-seed paired bootstrap
+$[\JointSetHungLow,\JointSetHungHigh]$), and reduces the
+Hungarian-minus-independent reliance gap to 0.056 versus 0.182 for generic set
+attention. In a sequential partial-observation stress test, its frozen encoder
+improves oracle-relative return by 0.82 over scratch and 1.01 over shuffled
+transfer, although absolute completion remains below 0.08. The contribution is
+an attribution protocol and its empirical diagnosis, not a new matching
+algorithm or a solved general-purpose multi-agent environment.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/protocol}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/analysis}
+\input{sections/limitations}
+\input{sections/reproducibility_ethics}
+
+\bibliography{references}
+\bibliographystyle{iclr2026_conference}
+
+\appendix
+\input{appendix}
+\input{sections/llm_usage}
+\end{document}

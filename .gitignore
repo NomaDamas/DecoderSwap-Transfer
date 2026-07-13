@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Build/install outputs
+build/
+dist/
+*.egg-info/
+
+# LaTeX generated files
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.log
+paper/*.out
+paper/*.run.xml
+paper/*.synctex.gz
+paper/*.toc
+paper_iclr/*.aux
+paper_iclr/*.bbl
+paper_iclr/*.bcf
+paper_iclr/*.blg
+paper_iclr/*.fls
+paper_iclr/*.fdb_latexmk
+paper_iclr/*.log
+paper_iclr/*.out
+paper_iclr/*.run.xml
+paper_iclr/*.synctex.gz
+paper_iclr/*.toc
+
+# Local experiment scratch outputs
+research/team_transfer/results/minimal.json
+research/team_transfer/results/sequential_transfer_results.json
+research/team_transfer/results/tmp_*/
+runtime-logs/
+
+# Secrets and local machine material
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+known_hosts
+*.kubeconfig
+
+# Model weights/checkpoints are intentionally excluded from git.
+*.pt
+*.pth
+*.bin
+*.safetensors
+actor.*
+checkpoint*
+checkpoints/
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,49 @@
+\section{Protocol Instantiation}
+\paragraph{Baselines.}
+The generic Set Transformer jointly self-attends over agent and task tokens.
+PMA baselines add 2, 4, or 8 learned latent queries, with query count selected
+per seed by IID validation utility. PMA therefore receives a nine-candidate
+selection budget (three training configurations per query count) versus three
+for Set and Transport---a disclosed asymmetry that favors the baseline and
+corrects our earlier, undercontrolled \textsc{PrimitiveSet} claim, whose four
+queries coincided with the four task types.
+
+\paragraph{Transport-normalized set policy.}
+At a fixed hidden width, the encoder and parameter count match the generic Set
+Transformer. Pair logits and per-agent idle logits form a square matrix with
+private idle columns; eight alternating rounds of log-space row/column
+normalization produce a soft transport plan, and cross-entropy is applied to
+its task/idle marginals. One-to-one competition is thus part of the trainable
+computation rather than supplied by an evaluation-time solver.
+
+\paragraph{Selection.}
+Every method receives the same three hidden-width/learning-rate/epoch
+candidates; selection uses only a separate IID validation set, and test splits
+are evaluated once after selection.
+
+\paragraph{Autoresearch provenance.}
+Workflow, claim--evidence, risk, and losing-candidate records are retained in
+the artifact. An idle-label bug invalidated a discarded smoke run, and hostile
+internal review rejected the original PrimitiveSet novelty, triggering the PMA,
+decoder-swap, shortcut-removal, and capability controls reported here.
+
+\begin{table}[t]
+\caption{Independent-decoder oracle-normalized utility
+(mean$\pm$sample standard deviation over five seeds), without task-type
+one-hot features. PMA query count is validation-selected.}
+\label{tab:main}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\columnwidth}{!}{%
+\IfFileExists{tables/results_v2_table.tex}{\input{tables/results_v2_table.tex}}{\textbf{Results pending.}}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/transport_generalization.pdf}
+\caption{Left: utility under all shifts with independent decoding. Right:
+Hungarian-minus-independent swap gain. Error bars are sample
+standard deviations.}
+\label{fig:profile}
+\end{figure}

@@ -1,0 +1,23 @@
+{
+  "environment": "sequential_capability_coordination",
+  "frozen_on": "2026-07-12",
+  "status": "implementation_pending_validation",
+  "required_differences_from_environment_a": [
+    "sequential dynamics and horizon",
+    "partial observation semantics",
+    "continuous or multi-step action interface",
+    "mid-episode agent failure and replacement"
+  ],
+  "train": {
+    "team_sizes": [3, 4, 5, 6],
+    "failure_augmentation": true
+  },
+  "test": {
+    "held_out_team_sizes": [2, 7, 8],
+    "held_out_capability_compositions": true,
+    "held_out_task_compositions": true,
+    "failure_and_replacement": true,
+    "selection_access": false
+  },
+  "seeds": [11, 23, 37, 41, 53]
+}

@@ -1,0 +1,85 @@
+{
+  "kind": "paper_validation",
+  "paper_dir": "/private/tmp/DecoderSwap-Transfer-repo/paper_iclr",
+  "passed": true,
+  "checks": [
+    {
+      "name": "main_tex",
+      "passed": true,
+      "detail": "/private/tmp/DecoderSwap-Transfer-repo/paper_iclr/main.tex",
+      "severity": "error"
+    },
+    {
+      "name": "official_style",
+      "passed": true,
+      "detail": "ICLR official style file",
+      "severity": "error"
+    },
+    {
+      "name": "anonymous_submission",
+      "passed": true,
+      "detail": "no author identity or enabled final-copy macro",
+      "severity": "error"
+    },
+    {
+      "name": "no_placeholders",
+      "passed": true,
+      "detail": "no unresolved placeholders in generated tables or rendered PDF",
+      "severity": "error"
+    },
+    {
+      "name": "reproducibility_statement",
+      "passed": true,
+      "detail": "required review-facing statement present",
+      "severity": "error"
+    },
+    {
+      "name": "ethics_statement",
+      "passed": true,
+      "detail": "ethics analysis present",
+      "severity": "error"
+    },
+    {
+      "name": "llm_disclosure",
+      "passed": true,
+      "detail": "significant LLM role disclosed",
+      "severity": "error"
+    },
+    {
+      "name": "claim_boundary",
+      "passed": true,
+      "detail": "non-novel components and scope are explicit",
+      "severity": "error"
+    },
+    {
+      "name": "pdf_built",
+      "passed": true,
+      "detail": "pages=9",
+      "severity": "error"
+    },
+    {
+      "name": "main_page_limit",
+      "passed": true,
+      "detail": "references_start_page=8, main_text_limit=9",
+      "severity": "error"
+    },
+    {
+      "name": "latex_log",
+      "passed": true,
+      "detail": "fatal_patterns=[]",
+      "severity": "error"
+    },
+    {
+      "name": "unsupported_claim:Shared representation causes transfer",
+      "passed": false,
+      "detail": "claim must remain absent from title/abstract/conclusion",
+      "severity": "warning"
+    },
+    {
+      "name": "unsupported_claim:Sequential MARL or football transfer",
+      "passed": false,
+      "detail": "claim must remain absent from title/abstract/conclusion",
+      "severity": "warning"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+\section{Introduction}
+Permutation-invariant set networks give unordered teams the right symmetry
+\cite{zaheer2017deepsets,lee2019settransformer}, and structured decoders such
+as Hungarian matching guarantee feasible one-to-one assignments. When both
+appear in one evaluation pipeline, the reported score conflates two different
+systems: a weak representation can look strong because an external solver
+repairs its collisions at test time, and two methods with identical scores may
+implement coordination in entirely different places. Symmetry alone does not
+guarantee coordinated assignment; an independent per-agent decoder exposes
+whether each agent's output already accounts for the other agents and tasks.
+
+We therefore ask \emph{where} coordination is implemented and whether it is a
+reusable property of the representation. Rather than proposing an architecture
+and defending it, we design an evaluation protocol in which each attractive but
+wrong explanation faces a control built to kill it: solver repair (swap the
+decoder), input shortcuts (remove task-type features), split leakage (frozen
+held-out team configurations), and generic warm-start effects (a
+shuffled-source transfer control). Our contributions are:
+\begin{itemize}
+  \item \textbf{A decoder-reliance criterion.} The Hungarian-minus-independent
+        utility gap $\Delta_{\mathrm{H-I}}$ measures how much coordination an
+        external solver adds, separating policy-output coordination from
+        downstream assignment repair.
+  \item \textbf{A two-environment falsification protocol.} DecoderSwap-Transfer
+        combines decoder swaps, shortcut removal under frozen configuration
+        shifts, frozen/fine-tuned cross-environment transfer, and destructive
+        shuffled-source and capability-relabel controls, with explicit
+        pass/fail semantics.
+  \item \textbf{An empirical diagnosis, including its negative part.} Generic
+        set attention outsources up to 0.182 of joint-shift utility to a
+        Hungarian decoder; a parameter-matched transport-normalized policy cuts
+        this to 0.056 while improving independent-decoder utility on every
+        split, and its frozen encoder carries a positive held-out return signal
+        into a materially different sequential environment (+0.82 over scratch,
+        +1.01 over shuffled transfer). Absolute completion there stays below
+        0.08: a transfer signal, not a solved environment.
+\end{itemize}
+
+\paragraph{Related work and non-claims.}
+Deep Sets and Set Transformer/PMA established permutation-invariant set
+encoders \cite{zaheer2017deepsets,lee2019settransformer}; our protocol measures
+the coordination those encoders do not guarantee. Gumbel-Sinkhorn introduced
+differentiable balanced transport \cite{mena2018gumbelsinkhorn}; we use eight
+log-space normalization rounds as standard machinery. COPA adapts dynamic team
+composition with a coach \cite{liu2021copa}; heterogeneous-agent and mean-field
+MARL treat diverse or large populations
+\cite{zhong2023harl,yang2018meanfield,li2021permutation}; compositional-RL
+environment generation targets held-out task composition
+\cite{gur2022compositional}. Closest is CASH \cite{fu2025cash}:
+capability-conditioned shared hypernetworks already generalize to unseen agents
+and teams, so capability conditioning and shared weight generation are not our
+contribution. None of these works measure whether coordination survives removal
+of an external solver, whether a frozen representation survives transfer to a
+different sequential action interface, or whether apparent transfer survives a
+shuffled-source control; that conjunction is our claim. We claim no new
+matching algorithm, attention block, hypernetwork, or Sinkhorn variant; the
+transport-normalized policy below is a demonstration instance for the protocol.

@@ -1,0 +1,1 @@
+A falsification protocol -- decoder swaps, frozen held-out shifts, cross-environment frozen transfer, and shuffled-source/capability controls -- that measures whether team coordination lives in a learned representation or in the external assignment solver that repairs its outputs.

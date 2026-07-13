@@ -1,0 +1,27 @@
+{
+  "environment": "controlled_capability_assignment",
+  "frozen_on": "2026-07-12",
+  "train": {
+    "team_sizes": [3, 4, 5, 6],
+    "task_support": "single and training-composition tuples",
+    "capabilities": "base capability distribution"
+  },
+  "validation": {
+    "split": "iid",
+    "used_for": "hyperparameter and PMA query-count selection only"
+  },
+  "test": {
+    "splits": [
+      "iid",
+      "size_small",
+      "size_large",
+      "capability_shift",
+      "task_composition",
+      "dropout",
+      "joint_ood"
+    ],
+    "selection_access": false
+  },
+  "seeds": [11, 23, 37, 41, 53],
+  "source": "research/team_transfer/benchmark.py"
+}

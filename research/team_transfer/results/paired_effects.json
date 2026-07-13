@@ -1,0 +1,47 @@
+{
+  "bootstrap_resamples": 20000,
+  "paired_seeds": [
+    11,
+    23,
+    37,
+    41,
+    53
+  ],
+  "primitive_set_minus_set_transformer": {
+    "capability_shift": {
+      "bootstrap_95_high": 0.058501184975291,
+      "bootstrap_95_low": 0.02149159519601418,
+      "mean": 0.03905570662664282
+    },
+    "dropout": {
+      "bootstrap_95_high": 0.06098980113508261,
+      "bootstrap_95_low": 0.021855294755850463,
+      "mean": 0.03997325062748671
+    },
+    "iid": {
+      "bootstrap_95_high": 0.050127739534826986,
+      "bootstrap_95_low": 0.028391554353136318,
+      "mean": 0.039311054201976045
+    },
+    "joint_ood": {
+      "bootstrap_95_high": 0.03579542460388265,
+      "bootstrap_95_low": -0.018255072223964542,
+      "mean": 0.008770176189959056
+    },
+    "size_large": {
+      "bootstrap_95_high": 0.05371809944184971,
+      "bootstrap_95_low": 0.037557493662294904,
+      "mean": 0.045110624039431
+    },
+    "size_small": {
+      "bootstrap_95_high": 0.03607506876052582,
+      "bootstrap_95_low": -0.002379946775782149,
+      "mean": 0.017684424585991156
+    },
+    "task_composition": {
+      "bootstrap_95_high": 0.032024611977396346,
+      "bootstrap_95_low": 0.00900355103500503,
+      "mean": 0.019683621041838472
+    }
+  }
+}

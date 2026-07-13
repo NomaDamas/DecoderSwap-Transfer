@@ -1,0 +1,75 @@
+\section{Experimental Design}
+
+\subsection{Environment A: exact assignment}
+
+An instance contains an unordered team $C=\{c_i\}_{i=1}^{N}$ with
+$c_i\in[0,1]^4$ and tasks $D=\{(d_j,p_j)\}_{j=1}^{M}$. Models observe
+capability demand $d_j$ and priority $p_j$, but no task-type identifier. The
+exact oracle maximizes
+\begin{equation}
+u_{ij}=p_j\left[c_i^\top d_j+
+0.35\sum_k\min(c_{ik},d_{jk})\right]
+\end{equation}
+under one-agent/one-task matching, with idle available for unassigned agents.
+
+Training uses $N\in\{3,\ldots,6\}$ and seven task compositions. Evaluation
+covers IID, $N=2$, unseen $N\in\{7,8\}$, specialist capabilities, four held-out
+compositions, removal of a strong assigned agent, and a joint split combining
+large teams, specialists, held-out compositions, and removal. Each split uses
+500 fresh examples and five paired seeds. Metrics are oracle-normalized
+utility, completion, collision rate, and assignment accuracy.
+
+\subsection{Models and selection}
+
+The generic Set baseline jointly self-attends over agent and task tokens. PMA
+uses 2, 4, or 8 learned queries, with query count selected per seed by IID
+validation utility. PMA receives nine candidate configurations, versus three
+for Set and Transport; this disclosed asymmetry favors the baseline.
+
+The transport-normalized model matches the Set encoder width and parameter
+budget. Pair and private-idle logits form a square matrix. Eight alternating
+log-space row/column normalization rounds produce a soft transport plan, and
+cross-entropy is applied to task/idle marginals. Competition is therefore
+inside the trainable computation rather than added only during evaluation.
+Every method is selected using held-out IID validation before any test split is
+evaluated.
+
+\subsection{Environment B: sequential stress test}
+
+Environment B changes the problem rather than merely resampling Environment A.
+It has variable teams, partial task visibility, a recurrent horizon,
+task-slot plus scan/stabilize/idle actions, and stochastic mid-episode agent
+failure with replacement. Policies learn from low-data imitation of a
+sequential oracle. We compare scratch, no-capability, shuffled-source, frozen,
+and fine-tuned transfer with identical downstream interfaces.
+
+\subsection{Statistical reporting and provenance}
+
+We report means and sample standard deviations over five seeds. Paired
+bootstrap intervals resample per-seed paired differences 20{,}000 times with a
+fixed generator seed; with five seeds they are descriptive, not confirmatory.
+Numerical paper inputs
+are generated from retained JSON; bug-invalid runs are excluded rather than
+silently repaired. The reported campaign is local CPU execution with fixed
+seeds. A completed but unretrieved remote campaign is not used as evidence.
+
+\begin{table}[t]
+\caption{Independent-decoder oracle-normalized utility
+(mean$\pm$sample standard deviation over five seeds), without task-type
+one-hot features. PMA query count is validation-selected.}
+\label{tab:main}
+\centering
+\small
+\IfFileExists{tables/results_v2_table.tex}
+  {\input{tables/results_v2_table.tex}}
+  {\textbf{Results pending.}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/transport_generalization.pdf}
+\caption{Independent-decoder utility (left) and
+Hungarian-minus-independent reliance (right). Error bars are sample standard
+deviations. High independent utility and low reliance are jointly desirable.}
+\label{fig:profile}
+\end{figure}

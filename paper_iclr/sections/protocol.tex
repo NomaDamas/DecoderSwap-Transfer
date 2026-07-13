@@ -1,0 +1,61 @@
+\section{DecoderSwap-Transfer}
+
+\subsection{Policy--decoder factorization}
+
+The representation under test, $f$, maps an unordered team $C$ and task set
+$D$ to a score matrix $S\in\mathrm{R}^{N\times(M+1)}$ over $M$ tasks and a
+private idle option. A decoder $d$ converts $S$ into a joint assignment. We
+audit the same score map with three decoders:
+\begin{enumerate}
+  \item independent per-agent argmax $d_{\mathrm{I}}$;
+  \item external Sinkhorn balancing followed by argmax $d_{\mathrm{S}}$; and
+  \item Hungarian one-to-one matching $d_{\mathrm{H}}$.
+\end{enumerate}
+None of these decoders accesses the task oracle. Let $U(f,d,s)$ be achieved
+utility divided by exact-oracle utility on evaluation split $s$.
+
+\subsection{T1: decoder reliance}
+
+We define
+\begin{equation}
+\Delta_{\mathrm{H-I}}(f,s)
+=U(f,d_{\mathrm{H}},s)-U(f,d_{\mathrm{I}},s).
+\end{equation}
+A small gap alone is insufficient because all decoders may perform poorly.
+The representation-level coordination claim requires both high independent
+utility and low reliance. A large positive gap falsifies the claim for that
+split because the external matcher supplies substantial utility.
+
+\subsection{T2: shortcut removal and frozen shifts}
+
+Task-type identifiers are removed from all primary observations. Model and
+hyperparameter selection use IID validation only, after which evaluation is
+frozen across team-size, capability, task-composition, agent-dropout, and joint
+shifts. This test targets type shortcuts, test-conditioned selection, and
+configuration memorization.
+
+\subsection{T3: frozen semantic transfer}
+
+The source encoder is inserted into a second environment with partial
+observation, recurrent interaction, different action semantics, and
+mid-episode failure/replacement. Only the downstream head is trained for the
+frozen condition. A reusable-structure claim is falsified if frozen transfer
+does not improve over matched scratch training.
+
+\subsection{T4: destructive controls}
+
+\textbf{Shuffled-source transfer} permutes pretrained parameters before the
+same downstream training. If this matches frozen transfer, the effect is
+consistent with a generic warm start rather than reused structure.
+\textbf{Capability interventions} distinguish corrupted observations scored
+against original truth from a relabeled counterfactual world whose labels and
+oracle are recomputed after capability noise. The latter is a robustness stress
+test, not causal identification.
+
+\subsection{Decision rule}
+
+A broad representation-transfer claim survives only if all four tests pass.
+Partial passage licenses only the corresponding narrow statement. In
+particular, low completion in the sequential environment prevents a claim that
+the downstream task is solved even when paired return differences are
+positive. This explicit downgrade rule is part of the protocol.

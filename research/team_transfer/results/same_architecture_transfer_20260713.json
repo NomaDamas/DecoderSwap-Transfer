@@ -1,0 +1,1530 @@
+{
+  "device": "cpu",
+  "methods": [
+    "set_transfer_frozen",
+    "set_transfer_finetune",
+    "set_transfer_shuffled"
+  ],
+  "output_schema_version": "sequential_transfer_v1",
+  "quick": false,
+  "results": [
+    {
+      "heldout_split_seed": 11013,
+      "metadata": {
+        "frozen_backbone": true,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_frozen",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_frozen"
+      },
+      "method": "set_transfer_frozen",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7710118293762207,
+          "episode_return": 0.14043627679347992,
+          "failure_count": 3.0520832538604736,
+          "loss": 0.6778485178947449,
+          "replacement_count": 2.3645832538604736,
+          "task_completion": 0.2135416716337204
+        },
+        "train": {
+          "action_accuracy": 0.7125706076622009,
+          "episode_return": 0.277660995721817,
+          "failure_count": 2.3854167461395264,
+          "loss": 0.7673911452293396,
+          "replacement_count": 1.8125,
+          "task_completion": 0.1935763955116272
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.5571428571428572,
+          "episode_return": -4.008976936340332,
+          "failure_count": 1.8229166269302368,
+          "normalized_return": -10.07303237915039,
+          "oracle_return": 0.3979910612106323,
+          "replacement_count": 0.8645833134651184,
+          "task_completion": 0.04531249776482582
+        },
+        "train": {
+          "action_accuracy": 0.4430290162774239,
+          "episode_return": -2.632751226425171,
+          "failure_count": 1.7083333730697632,
+          "normalized_return": -11.798497200012207,
+          "oracle_return": 0.22314293682575226,
+          "replacement_count": 1.09375,
+          "task_completion": 0.1076388955116272
+        }
+      },
+      "seed": 11,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.5967366099357605,
+        "validation_loss": 0.8954558968544006
+      },
+      "train_split_seed": 11011,
+      "trainable_parameter_count": 51144
+    },
+    {
+      "heldout_split_seed": 11013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_finetune",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_finetune"
+      },
+      "method": "set_transfer_finetune",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7869877219200134,
+          "episode_return": 0.14043627679347992,
+          "failure_count": 3.0520832538604736,
+          "loss": 0.6294571161270142,
+          "replacement_count": 2.3645832538604736,
+          "task_completion": 0.2135416716337204
+        },
+        "train": {
+          "action_accuracy": 0.7323446273803711,
+          "episode_return": 0.277660995721817,
+          "failure_count": 2.3854167461395264,
+          "loss": 0.7119296193122864,
+          "replacement_count": 1.8125,
+          "task_completion": 0.1935763955116272
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.5042410714285714,
+          "episode_return": -3.455953359603882,
+          "failure_count": 1.6145833730697632,
+          "normalized_return": -8.683494567871094,
+          "oracle_return": 0.3979910612106323,
+          "replacement_count": 1.0,
+          "task_completion": 0.03750000521540642
+        },
+        "train": {
+          "action_accuracy": 0.47664543524416136,
+          "episode_return": -2.0979461669921875,
+          "failure_count": 1.3854166269302368,
+          "normalized_return": -9.401803970336914,
+          "oracle_return": 0.22314293682575226,
+          "replacement_count": 0.9791666865348816,
+          "task_completion": 0.0963541641831398
+        }
+      },
+      "seed": 11,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.5967366099357605,
+        "validation_loss": 0.8954558968544006
+      },
+      "train_split_seed": 11011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 11013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_shuffled",
+        "shuffled_source_control": true,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_shuffled"
+      },
+      "method": "set_transfer_shuffled",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.793702244758606,
+          "episode_return": 0.14043627679347992,
+          "failure_count": 3.0520832538604736,
+          "loss": 0.6094551682472229,
+          "replacement_count": 2.3645832538604736,
+          "task_completion": 0.2135416716337204
+        },
+        "train": {
+          "action_accuracy": 0.7507061958312988,
+          "episode_return": 0.277660995721817,
+          "failure_count": 2.3854167461395264,
+          "loss": 0.684677004814148,
+          "replacement_count": 1.8125,
+          "task_completion": 0.1935763955116272
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.5113839285714286,
+          "episode_return": -3.3696491718292236,
+          "failure_count": 1.8333333730697632,
+          "normalized_return": -8.466645240783691,
+          "oracle_return": 0.3979910612106323,
+          "replacement_count": 1.2916666269302368,
+          "task_completion": 0.04843749478459358
+        },
+        "train": {
+          "action_accuracy": 0.49186128803963197,
+          "episode_return": -1.9012633562088013,
+          "failure_count": 1.6666666269302368,
+          "normalized_return": -8.52038288116455,
+          "oracle_return": 0.22314293682575226,
+          "replacement_count": 1.3020833730697632,
+          "task_completion": 0.1145833358168602
+        }
+      },
+      "seed": 11,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.5967366099357605,
+        "validation_loss": 0.8954558968544006
+      },
+      "train_split_seed": 11011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 23013,
+      "metadata": {
+        "frozen_backbone": true,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_frozen",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_frozen"
+      },
+      "method": "set_transfer_frozen",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7563298344612122,
+          "episode_return": 0.14688892662525177,
+          "failure_count": 3.3333332538604736,
+          "loss": 0.7205927968025208,
+          "replacement_count": 2.6458332538604736,
+          "task_completion": 0.2204861044883728
+        },
+        "train": {
+          "action_accuracy": 0.723619818687439,
+          "episode_return": 0.015331457369029522,
+          "failure_count": 2.4270832538604736,
+          "loss": 0.7396345734596252,
+          "replacement_count": 1.9791666269302368,
+          "task_completion": 0.1519097238779068
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.49139280125195617,
+          "episode_return": -3.412132501602173,
+          "failure_count": 0.8020833134651184,
+          "normalized_return": -9.264719009399414,
+          "oracle_return": 0.3682931363582611,
+          "replacement_count": 0.4479166567325592,
+          "task_completion": 0.02552083134651184
+        },
+        "train": {
+          "action_accuracy": 0.4205840455840456,
+          "episode_return": -2.4630377292633057,
+          "failure_count": 1.2708333730697632,
+          "normalized_return": -21.144542694091797,
+          "oracle_return": -0.11648573726415634,
+          "replacement_count": 0.8645833134651184,
+          "task_completion": 0.0859375
+        }
+      },
+      "seed": 23,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.5860465168952942,
+        "validation_loss": 0.9215591549873352
+      },
+      "train_split_seed": 23011,
+      "trainable_parameter_count": 51144
+    },
+    {
+      "heldout_split_seed": 23013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_finetune",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_finetune"
+      },
+      "method": "set_transfer_finetune",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7512195110321045,
+          "episode_return": 0.14688892662525177,
+          "failure_count": 3.3333332538604736,
+          "loss": 0.7303160429000854,
+          "replacement_count": 2.6458332538604736,
+          "task_completion": 0.2204861044883728
+        },
+        "train": {
+          "action_accuracy": 0.716282308101654,
+          "episode_return": 0.015331457369029522,
+          "failure_count": 2.4270832538604736,
+          "loss": 0.7327923774719238,
+          "replacement_count": 1.9791666269302368,
+          "task_completion": 0.1519097238779068
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.5260451598479767,
+          "episode_return": -3.4075958728790283,
+          "failure_count": 1.8333333730697632,
+          "normalized_return": -9.252401351928711,
+          "oracle_return": 0.3682931363582611,
+          "replacement_count": 1.1666666269302368,
+          "task_completion": 0.05434028431773186
+        },
+        "train": {
+          "action_accuracy": 0.46474358974358976,
+          "episode_return": -2.2052133083343506,
+          "failure_count": 1.7395833730697632,
+          "normalized_return": -18.93118667602539,
+          "oracle_return": -0.11648573726415634,
+          "replacement_count": 1.25,
+          "task_completion": 0.0902777835726738
+        }
+      },
+      "seed": 23,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.5860465168952942,
+        "validation_loss": 0.9215591549873352
+      },
+      "train_split_seed": 23011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 23013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_shuffled",
+        "shuffled_source_control": true,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_shuffled"
+      },
+      "method": "set_transfer_shuffled",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7558652758598328,
+          "episode_return": 0.14688892662525177,
+          "failure_count": 3.3333332538604736,
+          "loss": 0.7071666121482849,
+          "replacement_count": 2.6458332538604736,
+          "task_completion": 0.2204861044883728
+        },
+        "train": {
+          "action_accuracy": 0.7264150977134705,
+          "episode_return": 0.015331457369029522,
+          "failure_count": 2.4270832538604736,
+          "loss": 0.7300692796707153,
+          "replacement_count": 1.9791666269302368,
+          "task_completion": 0.1519097238779068
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.549742901855578,
+          "episode_return": -3.6324081420898438,
+          "failure_count": 1.3020833730697632,
+          "normalized_return": -9.862817764282227,
+          "oracle_return": 0.3682931363582611,
+          "replacement_count": 0.7083333134651184,
+          "task_completion": 0.01614583469927311
+        },
+        "train": {
+          "action_accuracy": 0.4700854700854701,
+          "episode_return": -2.327723264694214,
+          "failure_count": 1.3645833730697632,
+          "normalized_return": -19.9829044342041,
+          "oracle_return": -0.11648573726415634,
+          "replacement_count": 1.0104166269302368,
+          "task_completion": 0.0572916679084301
+        }
+      },
+      "seed": 23,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.5860465168952942,
+        "validation_loss": 0.9215591549873352
+      },
+      "train_split_seed": 23011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 37013,
+      "metadata": {
+        "frozen_backbone": true,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_frozen",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_frozen"
+      },
+      "method": "set_transfer_frozen",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7574211359024048,
+          "episode_return": 0.32354235649108887,
+          "failure_count": 3.03125,
+          "loss": 0.7108456492424011,
+          "replacement_count": 2.40625,
+          "task_completion": 0.2135416716337204
+        },
+        "train": {
+          "action_accuracy": 0.7002801299095154,
+          "episode_return": 0.23650185763835907,
+          "failure_count": 2.4375,
+          "loss": 0.7968611717224121,
+          "replacement_count": 1.8854166269302368,
+          "task_completion": 0.1953125
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.6073121191604604,
+          "episode_return": -3.6152656078338623,
+          "failure_count": 0.4479166567325592,
+          "normalized_return": -13.002909660339355,
+          "oracle_return": 0.27803513407707214,
+          "replacement_count": 0.2395833283662796,
+          "task_completion": 0.015625
+        },
+        "train": {
+          "action_accuracy": 0.44549266247379454,
+          "episode_return": -2.677826166152954,
+          "failure_count": 0.8229166865348816,
+          "normalized_return": -11.837262153625488,
+          "oracle_return": 0.2262200564146042,
+          "replacement_count": 0.5416666865348816,
+          "task_completion": 0.0590277798473835
+        }
+      },
+      "seed": 37,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6331775784492493,
+        "validation_loss": 0.8426851630210876
+      },
+      "train_split_seed": 37011,
+      "trainable_parameter_count": 51144
+    },
+    {
+      "heldout_split_seed": 37013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_finetune",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_finetune"
+      },
+      "method": "set_transfer_finetune",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7831632494926453,
+          "episode_return": 0.32354235649108887,
+          "failure_count": 3.03125,
+          "loss": 0.6749100685119629,
+          "replacement_count": 2.40625,
+          "task_completion": 0.2135416716337204
+        },
+        "train": {
+          "action_accuracy": 0.7240896224975586,
+          "episode_return": 0.23650185763835907,
+          "failure_count": 2.4375,
+          "loss": 0.73077392578125,
+          "replacement_count": 1.8854166269302368,
+          "task_completion": 0.1953125
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.4845407357255698,
+          "episode_return": -3.647972822189331,
+          "failure_count": 0.0416666679084301,
+          "normalized_return": -13.120546340942383,
+          "oracle_return": 0.27803513407707214,
+          "replacement_count": 0.0416666679084301,
+          "task_completion": 0.0
+        },
+        "train": {
+          "action_accuracy": 0.38399720475192173,
+          "episode_return": -2.9037582874298096,
+          "failure_count": 0.1770833283662796,
+          "normalized_return": -12.835989952087402,
+          "oracle_return": 0.2262200564146042,
+          "replacement_count": 0.1458333283662796,
+          "task_completion": 0.0078125
+        }
+      },
+      "seed": 37,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6331775784492493,
+        "validation_loss": 0.8426851630210876
+      },
+      "train_split_seed": 37011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 37013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_shuffled",
+        "shuffled_source_control": true,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_shuffled"
+      },
+      "method": "set_transfer_shuffled",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7857142686843872,
+          "episode_return": 0.32354235649108887,
+          "failure_count": 3.03125,
+          "loss": 0.6498147249221802,
+          "replacement_count": 2.40625,
+          "task_completion": 0.2135416716337204
+        },
+        "train": {
+          "action_accuracy": 0.7345938086509705,
+          "episode_return": 0.23650185763835907,
+          "failure_count": 2.4375,
+          "loss": 0.7095051407814026,
+          "replacement_count": 1.8854166269302368,
+          "task_completion": 0.1953125
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.5269690814714512,
+          "episode_return": -3.5338220596313477,
+          "failure_count": 0.5,
+          "normalized_return": -12.709983825683594,
+          "oracle_return": 0.27803513407707214,
+          "replacement_count": 0.3020833432674408,
+          "task_completion": 0.010416666977107525
+        },
+        "train": {
+          "action_accuracy": 0.43221523410202656,
+          "episode_return": -2.545856237411499,
+          "failure_count": 0.6770833134651184,
+          "normalized_return": -11.25389289855957,
+          "oracle_return": 0.2262200564146042,
+          "replacement_count": 0.46875,
+          "task_completion": 0.0355902798473835
+        }
+      },
+      "seed": 37,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6331775784492493,
+        "validation_loss": 0.8426851630210876
+      },
+      "train_split_seed": 37011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 41013,
+      "metadata": {
+        "frozen_backbone": true,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_frozen",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_frozen"
+      },
+      "method": "set_transfer_frozen",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7768558263778687,
+          "episode_return": 0.2964099943637848,
+          "failure_count": 2.8958332538604736,
+          "loss": 0.6522312760353088,
+          "replacement_count": 2.2291667461395264,
+          "task_completion": 0.2196180671453476
+        },
+        "train": {
+          "action_accuracy": 0.7319134473800659,
+          "episode_return": 0.3199964165687561,
+          "failure_count": 2.5416667461395264,
+          "loss": 0.723353922367096,
+          "replacement_count": 2.0208332538604736,
+          "task_completion": 0.1961805671453476
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.5464566929133858,
+          "episode_return": -2.9592907428741455,
+          "failure_count": 1.2083333730697632,
+          "normalized_return": -8.146255493164062,
+          "oracle_return": 0.3632700443267822,
+          "replacement_count": 0.71875,
+          "task_completion": 0.05590277910232544
+        },
+        "train": {
+          "action_accuracy": 0.4889119889119889,
+          "episode_return": -1.8355523347854614,
+          "failure_count": 1.3958333730697632,
+          "normalized_return": -241.82366943359375,
+          "oracle_return": -0.007590457797050476,
+          "replacement_count": 0.9375,
+          "task_completion": 0.118055559694767
+        }
+      },
+      "seed": 41,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6967963576316833,
+        "validation_loss": 0.6933472156524658
+      },
+      "train_split_seed": 41011,
+      "trainable_parameter_count": 51144
+    },
+    {
+      "heldout_split_seed": 41013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_finetune",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_finetune"
+      },
+      "method": "set_transfer_finetune",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.8057860732078552,
+          "episode_return": 0.2964099943637848,
+          "failure_count": 2.8958332538604736,
+          "loss": 0.6089373826980591,
+          "replacement_count": 2.2291667461395264,
+          "task_completion": 0.2196180671453476
+        },
+        "train": {
+          "action_accuracy": 0.7427315711975098,
+          "episode_return": 0.3199964165687561,
+          "failure_count": 2.5416667461395264,
+          "loss": 0.6982458829879761,
+          "replacement_count": 2.0208332538604736,
+          "task_completion": 0.1961805671453476
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.4609673790776153,
+          "episode_return": -3.3188695907592773,
+          "failure_count": 0.5729166865348816,
+          "normalized_return": -9.13609504699707,
+          "oracle_return": 0.3632700443267822,
+          "replacement_count": 0.375,
+          "task_completion": 0.01510416716337204
+        },
+        "train": {
+          "action_accuracy": 0.41094941094941095,
+          "episode_return": -2.4118525981903076,
+          "failure_count": 0.8333333134651184,
+          "normalized_return": -317.74798583984375,
+          "oracle_return": -0.007590457797050476,
+          "replacement_count": 0.6770833134651184,
+          "task_completion": 0.0625000074505806
+        }
+      },
+      "seed": 41,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6967963576316833,
+        "validation_loss": 0.6933472156524658
+      },
+      "train_split_seed": 41011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 41013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_shuffled",
+        "shuffled_source_control": true,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_shuffled"
+      },
+      "method": "set_transfer_shuffled",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.780668318271637,
+          "episode_return": 0.2964099943637848,
+          "failure_count": 2.8958332538604736,
+          "loss": 0.6472360491752625,
+          "replacement_count": 2.2291667461395264,
+          "task_completion": 0.2196180671453476
+        },
+        "train": {
+          "action_accuracy": 0.7231237292289734,
+          "episode_return": 0.3199964165687561,
+          "failure_count": 2.5416667461395264,
+          "loss": 0.7519932985305786,
+          "replacement_count": 2.0208332538604736,
+          "task_completion": 0.1961805671453476
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.5529808773903262,
+          "episode_return": -3.3805408477783203,
+          "failure_count": 0.5520833134651184,
+          "normalized_return": -9.305861473083496,
+          "oracle_return": 0.3632700443267822,
+          "replacement_count": 0.3333333432674408,
+          "task_completion": 0.004166666883975267
+        },
+        "train": {
+          "action_accuracy": 0.45148995148995147,
+          "episode_return": -2.453745126724243,
+          "failure_count": 0.5625,
+          "normalized_return": -323.26708984375,
+          "oracle_return": -0.007590457797050476,
+          "replacement_count": 0.4583333432674408,
+          "task_completion": 0.0251736119389534
+        }
+      },
+      "seed": 41,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6967963576316833,
+        "validation_loss": 0.6933472156524658
+      },
+      "train_split_seed": 41011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 53013,
+      "metadata": {
+        "frozen_backbone": true,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_frozen",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_frozen"
+      },
+      "method": "set_transfer_frozen",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7769866585731506,
+          "episode_return": 0.4286839962005615,
+          "failure_count": 3.0,
+          "loss": 0.6585884094238281,
+          "replacement_count": 2.40625,
+          "task_completion": 0.25052085518836975
+        },
+        "train": {
+          "action_accuracy": 0.7236376404762268,
+          "episode_return": 0.490686297416687,
+          "failure_count": 2.2083332538604736,
+          "loss": 0.7406358122825623,
+          "replacement_count": 1.84375,
+          "task_completion": 0.212673619389534
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.4050311562427879,
+          "episode_return": -3.4993650913238525,
+          "failure_count": 1.09375,
+          "normalized_return": -7.119734764099121,
+          "oracle_return": 0.49150216579437256,
+          "replacement_count": 0.5833333134651184,
+          "task_completion": 0.03958333283662796
+        },
+        "train": {
+          "action_accuracy": 0.39870689655172414,
+          "episode_return": -2.2570078372955322,
+          "failure_count": 1.3541666269302368,
+          "normalized_return": -22.650745391845703,
+          "oracle_return": 0.09964386373758316,
+          "replacement_count": 0.9166666865348816,
+          "task_completion": 0.0885416641831398
+        }
+      },
+      "seed": 53,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6094807982444763,
+        "validation_loss": 0.92778480052948
+      },
+      "train_split_seed": 53011,
+      "trainable_parameter_count": 51144
+    },
+    {
+      "heldout_split_seed": 53013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_finetune",
+        "shuffled_source_control": false,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_finetune"
+      },
+      "method": "set_transfer_finetune",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7898483872413635,
+          "episode_return": 0.4286839962005615,
+          "failure_count": 3.0,
+          "loss": 0.629702627658844,
+          "replacement_count": 2.40625,
+          "task_completion": 0.25052085518836975
+        },
+        "train": {
+          "action_accuracy": 0.725053071975708,
+          "episode_return": 0.490686297416687,
+          "failure_count": 2.2083332538604736,
+          "loss": 0.7093788981437683,
+          "replacement_count": 1.84375,
+          "task_completion": 0.212673619389534
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.4818832217862912,
+          "episode_return": -3.488978624343872,
+          "failure_count": 0.8854166865348816,
+          "normalized_return": -7.098602771759033,
+          "oracle_return": 0.49150216579437256,
+          "replacement_count": 0.59375,
+          "task_completion": 0.0338541641831398
+        },
+        "train": {
+          "action_accuracy": 0.42780172413793105,
+          "episode_return": -2.3841960430145264,
+          "failure_count": 1.0833333730697632,
+          "normalized_return": -23.927173614501953,
+          "oracle_return": 0.09964386373758316,
+          "replacement_count": 0.8020833134651184,
+          "task_completion": 0.0581597238779068
+        }
+      },
+      "seed": 53,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6094807982444763,
+        "validation_loss": 0.92778480052948
+      },
+      "train_split_seed": 53011,
+      "trainable_parameter_count": 127496
+    },
+    {
+      "heldout_split_seed": 53013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [
+          "type_embedding",
+          "agent_encoder.0.weight",
+          "agent_encoder.0.bias",
+          "agent_encoder.2.weight",
+          "agent_encoder.2.bias",
+          "task_encoder.0.weight",
+          "task_encoder.0.bias",
+          "task_encoder.2.weight",
+          "task_encoder.2.bias",
+          "encoder.layers.0.self_attn.in_proj_weight",
+          "encoder.layers.0.self_attn.in_proj_bias",
+          "encoder.layers.0.self_attn.out_proj.weight",
+          "encoder.layers.0.self_attn.out_proj.bias",
+          "encoder.layers.0.linear1.weight",
+          "encoder.layers.0.linear1.bias",
+          "encoder.layers.0.linear2.weight",
+          "encoder.layers.0.linear2.bias",
+          "encoder.layers.0.norm1.weight",
+          "encoder.layers.0.norm1.bias",
+          "encoder.layers.0.norm2.weight",
+          "encoder.layers.0.norm2.bias",
+          "encoder.layers.1.self_attn.in_proj_weight",
+          "encoder.layers.1.self_attn.in_proj_bias",
+          "encoder.layers.1.self_attn.out_proj.weight",
+          "encoder.layers.1.self_attn.out_proj.bias",
+          "encoder.layers.1.linear1.weight",
+          "encoder.layers.1.linear1.bias",
+          "encoder.layers.1.linear2.weight",
+          "encoder.layers.1.linear2.bias",
+          "encoder.layers.1.norm1.weight",
+          "encoder.layers.1.norm1.bias",
+          "encoder.layers.1.norm2.weight",
+          "encoder.layers.1.norm2.bias"
+        ],
+        "method": "set_transfer_shuffled",
+        "shuffled_source_control": true,
+        "source_method": "set_transformer",
+        "transfer_mode": "transfer_shuffled"
+      },
+      "method": "set_transfer_shuffled",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7919154763221741,
+          "episode_return": 0.4286839962005615,
+          "failure_count": 3.0,
+          "loss": 0.6493980884552002,
+          "replacement_count": 2.40625,
+          "task_completion": 0.25052085518836975
+        },
+        "train": {
+          "action_accuracy": 0.7413305044174194,
+          "episode_return": 0.490686297416687,
+          "failure_count": 2.2083332538604736,
+          "loss": 0.6893885135650635,
+          "replacement_count": 1.84375,
+          "task_completion": 0.212673619389534
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.4936533579506116,
+          "episode_return": -3.4758670330047607,
+          "failure_count": 1.8020833730697632,
+          "normalized_return": -7.071926116943359,
+          "oracle_return": 0.49150216579437256,
+          "replacement_count": 1.1770833730697632,
+          "task_completion": 0.03854166716337204
+        },
+        "train": {
+          "action_accuracy": 0.46623563218390807,
+          "episode_return": -2.027235746383667,
+          "failure_count": 1.5729166269302368,
+          "normalized_return": -20.344812393188477,
+          "oracle_return": 0.09964386373758316,
+          "replacement_count": 1.125,
+          "task_completion": 0.0833333358168602
+        }
+      },
+      "seed": 53,
+      "source_pretrain": {
+        "source_method": "set_transformer",
+        "validation_action_accuracy": 0.6094807982444763,
+        "validation_loss": 0.92778480052948
+      },
+      "train_split_seed": 53011,
+      "trainable_parameter_count": 127496
+    }
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    41,
+    53
+  ],
+  "sequential_config": {
+    "batch_size": 32,
+    "epochs": 10,
+    "eval_episodes": 96,
+    "hidden": 64,
+    "learning_rate": 0.002,
+    "train_episodes": 320,
+    "weight_decay": 0.0001
+  },
+  "source_config": {
+    "batch_size": 128,
+    "epochs": 10,
+    "hidden": 64,
+    "learning_rate": 0.002,
+    "train_examples": 768,
+    "validation_examples": 192
+  },
+  "split_signature": {
+    "heldout": {
+      "agent_range": [
+        5,
+        8
+      ],
+      "failure_bias": 0.09,
+      "hidden_probability": 0.55,
+      "horizon": 7,
+      "name": "heldout",
+      "programs": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    "train": {
+      "agent_range": [
+        3,
+        7
+      ],
+      "failure_bias": 0.03,
+      "hidden_probability": 0.35,
+      "horizon": 6,
+      "name": "train",
+      "programs": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    }
+  },
+  "summary": {
+    "set_transfer_finetune": {
+      "mean_heldout_normalized_return": -9.458228015899659,
+      "mean_train_normalized_return": -76.56882801055909,
+      "std_heldout_normalized_return": 1.9862906628929757
+    },
+    "set_transfer_frozen": {
+      "mean_heldout_normalized_return": -9.521330261230469,
+      "mean_train_normalized_return": -61.850943374633786,
+      "std_heldout_normalized_return": 2.0074915304128917
+    },
+    "set_transfer_shuffled": {
+      "mean_heldout_normalized_return": -9.483446884155274,
+      "mean_train_normalized_return": -76.67381649017334,
+      "std_heldout_normalized_return": 1.867368066055444
+    }
+  }
+}

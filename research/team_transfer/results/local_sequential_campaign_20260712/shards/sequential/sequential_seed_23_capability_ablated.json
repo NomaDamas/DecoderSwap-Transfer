@@ -1,0 +1,182 @@
+{
+  "campaign_task": {
+    "environment": "sequential",
+    "method": "capability_ablated",
+    "seed": 23
+  },
+  "results": {
+    "device": "cpu",
+    "methods": [
+      "capability_ablated"
+    ],
+    "output_schema_version": "sequential_transfer_v1",
+    "quick": false,
+    "results": [
+      {
+        "heldout_split_seed": 23013,
+        "metadata": {
+          "frozen_backbone": false,
+          "loaded_backbone_keys": [],
+          "method": "capability_ablated"
+        },
+        "method": "capability_ablated",
+        "offline_eval": {
+          "heldout": {
+            "action_accuracy": 0.7484320402145386,
+            "episode_return": 0.14688892662525177,
+            "failure_count": 3.3333332538604736,
+            "loss": 0.7326096296310425,
+            "replacement_count": 2.6458332538604736,
+            "task_completion": 0.2204861044883728
+          },
+          "train": {
+            "action_accuracy": 0.7127882838249207,
+            "episode_return": 0.015331457369029522,
+            "failure_count": 2.4270832538604736,
+            "loss": 0.7448520064353943,
+            "replacement_count": 1.9791666269302368,
+            "task_completion": 0.1519097238779068
+          }
+        },
+        "parameter_count": 127496,
+        "rollout_eval": {
+          "heldout": {
+            "action_accuracy": 0.6009389671361502,
+            "episode_return": -3.499152421951294,
+            "failure_count": 0.1041666641831398,
+            "normalized_return": -9.500998497009277,
+            "oracle_return": 0.3682931363582611,
+            "replacement_count": 0.0520833320915699,
+            "task_completion": 0.004687499720603228
+          },
+          "train": {
+            "action_accuracy": 0.43554131054131057,
+            "episode_return": -2.900440216064453,
+            "failure_count": 0.7291666865348816,
+            "normalized_return": -24.8995304107666,
+            "oracle_return": -0.11648573726415634,
+            "replacement_count": 0.4375,
+            "task_completion": 0.0451388917863369
+          }
+        },
+        "seed": 23,
+        "source_pretrain": {
+          "validation_action_accuracy": 0.7058139443397522,
+          "validation_loss": 0.7970996499061584
+        },
+        "train_split_seed": 23011,
+        "trainable_parameter_count": 127496
+      }
+    ],
+    "seeds": [
+      23
+    ],
+    "sequential_config": {
+      "batch_size": 32,
+      "epochs": 10,
+      "eval_episodes": 96,
+      "hidden": 64,
+      "learning_rate": 0.002,
+      "train_episodes": 320,
+      "weight_decay": 0.0001
+    },
+    "source_config": {
+      "batch_size": 128,
+      "epochs": 10,
+      "hidden": 64,
+      "learning_rate": 0.002,
+      "train_examples": 768,
+      "validation_examples": 192
+    },
+    "split_signature": {
+      "heldout": {
+        "agent_range": [
+          5,
+          8
+        ],
+        "failure_bias": 0.09,
+        "hidden_probability": 0.55,
+        "horizon": 7,
+        "name": "heldout",
+        "programs": [
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            2,
+            1,
+            3
+          ]
+        ]
+      },
+      "train": {
+        "agent_range": [
+          3,
+          7
+        ],
+        "failure_bias": 0.03,
+        "hidden_probability": 0.35,
+        "horizon": 6,
+        "name": "train",
+        "programs": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    "summary": {
+      "capability_ablated": {
+        "mean_heldout_normalized_return": -9.500998497009277,
+        "mean_train_normalized_return": -24.8995304107666,
+        "std_heldout_normalized_return": 0.0
+      }
+    }
+  },
+  "status": "completed"
+}

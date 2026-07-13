@@ -1,0 +1,174 @@
+{
+  "device": "cpu",
+  "methods": [
+    "scratch"
+  ],
+  "output_schema_version": "sequential_transfer_v1",
+  "quick": false,
+  "results": [
+    {
+      "heldout_split_seed": 53013,
+      "metadata": {
+        "frozen_backbone": false,
+        "loaded_backbone_keys": [],
+        "method": "scratch"
+      },
+      "method": "scratch",
+      "offline_eval": {
+        "heldout": {
+          "action_accuracy": 0.7859439849853516,
+          "episode_return": 0.4286839962005615,
+          "failure_count": 3.0,
+          "loss": 0.632878303527832,
+          "replacement_count": 2.40625,
+          "task_completion": 0.25052085518836975
+        },
+        "train": {
+          "action_accuracy": 0.7282378077507019,
+          "episode_return": 0.490686297416687,
+          "failure_count": 2.2083332538604736,
+          "loss": 0.699878454208374,
+          "replacement_count": 1.84375,
+          "task_completion": 0.212673619389534
+        }
+      },
+      "parameter_count": 127496,
+      "rollout_eval": {
+        "heldout": {
+          "action_accuracy": 0.4936533579506116,
+          "episode_return": -3.5289695262908936,
+          "failure_count": 2.71875,
+          "normalized_return": -7.179967403411865,
+          "oracle_return": 0.49150216579437256,
+          "replacement_count": 1.4791666269302368,
+          "task_completion": 0.0833333283662796
+        },
+        "train": {
+          "action_accuracy": 0.49173850574712646,
+          "episode_return": -1.8648637533187866,
+          "failure_count": 1.7604166269302368,
+          "normalized_return": -18.715290069580078,
+          "oracle_return": 0.09964386373758316,
+          "replacement_count": 1.1875,
+          "task_completion": 0.109375
+        }
+      },
+      "seed": 53,
+      "source_pretrain": {
+        "validation_action_accuracy": 0.7584649920463562,
+        "validation_loss": 0.7261729836463928
+      },
+      "train_split_seed": 53011,
+      "trainable_parameter_count": 127496
+    }
+  ],
+  "seeds": [
+    53
+  ],
+  "sequential_config": {
+    "batch_size": 32,
+    "epochs": 10,
+    "eval_episodes": 96,
+    "hidden": 64,
+    "learning_rate": 0.002,
+    "train_episodes": 320,
+    "weight_decay": 0.0001
+  },
+  "source_config": {
+    "batch_size": 128,
+    "epochs": 10,
+    "hidden": 64,
+    "learning_rate": 0.002,
+    "train_examples": 768,
+    "validation_examples": 192
+  },
+  "split_signature": {
+    "heldout": {
+      "agent_range": [
+        5,
+        8
+      ],
+      "failure_bias": 0.09,
+      "hidden_probability": 0.55,
+      "horizon": 7,
+      "name": "heldout",
+      "programs": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          3
+        ]
+      ]
+    },
+    "train": {
+      "agent_range": [
+        3,
+        7
+      ],
+      "failure_bias": 0.03,
+      "hidden_probability": 0.35,
+      "horizon": 6,
+      "name": "train",
+      "programs": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ]
+    }
+  },
+  "summary": {
+    "scratch": {
+      "mean_heldout_normalized_return": -7.179967403411865,
+      "mean_train_normalized_return": -18.715290069580078,
+      "std_heldout_normalized_return": 0.0
+    }
+  }
+}

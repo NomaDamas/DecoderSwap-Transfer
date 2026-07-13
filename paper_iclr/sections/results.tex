@@ -1,0 +1,81 @@
+\section{Results}
+
+\subsection{T2: generalization without matching repair}
+
+Table~\ref{tab:main} shows that Transport has the highest mean
+independent-decoder utility on every split: \TransportLarge{} on unseen larger
+teams versus \PMALarge{} for validation-selected PMA, and \TransportJoint{}
+versus \PMAJoint{} under the joint shift. The paired joint difference is
+\JointTransportDelta{} with descriptive five-seed bootstrap interval
+$[\JointTransportLow,\JointTransportHigh]$. This result survives removal of
+task-type one-hot features and frozen selection.
+
+\subsection{T1: decoder reliance}
+
+\begin{table}[t]
+\caption{Joint-OOD decoder swap. Gap is Hungarian minus independent utility;
+lower indicates less utility added by this external matcher.}
+\label{tab:decoder}
+\centering
+\small
+\IfFileExists{tables/decoder_v2_table.tex}
+  {\input{tables/decoder_v2_table.tex}}
+  {\textbf{Results pending.}}
+\end{table}
+
+On joint OOD, the reliance gap is 0.056 for Transport, 0.137 for PMA, and
+0.182 for Set (Table~\ref{tab:decoder}). Transport independent decoding also
+exceeds Set+Hungarian by \JointSetHungDelta{} on this split, with descriptive
+interval $[\JointSetHungLow,\JointSetHungHigh]$. The same comparison is
+inconclusive on Size-L (paired mean $-0.000$, interval
+$[-0.011,+0.015]$), so the evidence supports reduced decoder dependence and
+one joint-split comparison, not universal superiority over structured
+decoding. Transport's joint collision rate is 0.050 versus 0.148 for Set.
+
+External Sinkhorn occasionally exceeds Hungarian in oracle utility, for
+example 0.934 versus 0.857 for Set on joint OOD. Because neither decoder sees
+the oracle, the ordering can reflect score/oracle mismatch; the experiment does
+not identify a universally stronger decoder.
+
+\subsection{T4b: capability interventions}
+
+\begin{table}[t]
+\caption{Joint-OOD capability tests. Corrupted observations use original
+truth; relabeled counterfactuals recompute labels and oracle after noise.}
+\label{tab:intervention}
+\centering
+\small
+\IfFileExists{tables/intervention_v2_table.tex}
+  {\input{tables/intervention_v2_table.tex}}
+  {\textbf{Results pending.}}
+\end{table}
+
+Transport drops from 0.909 to 0.852 when capability observations are corrupted
+but evaluated against original truth, and reaches 0.923 in the relabeled
+counterfactual world. The first result shows sensitivity to capability
+mapping; the second shows compatibility with a changed world under relabeled
+supervision. Neither is direct causal representation evidence.
+
+\subsection{T3 and T4a: sequential transfer}
+
+\begin{table}[t]
+\caption{Held-out sequential Environment B means over five seeds. Return ratio
+is mean policy return divided by absolute mean oracle return and may be
+negative.}
+\label{tab:sequential}
+\centering
+\small
+\input{tables/sequential_transfer_table.tex}
+\end{table}
+
+Frozen transfer improves held-out oracle-relative return over scratch by 0.82
+(descriptive paired bootstrap $[0.41,1.22]$) and over shuffled-source transfer
+by 1.01 $[0.64,1.39]$. Fine-tuning improves over scratch by 0.70
+$[0.01,1.40]$. The shuffled control rules out the simplest generic warm-start
+explanation for the paired return difference.
+
+Absolute completion remains low: 0.052 for frozen, 0.071 for fine-tuned, and
+0.036 for scratch. Moreover, the no-capability control obtains the highest
+action accuracy (0.581) but the worst return ($-10.36$), demonstrating that
+imitation accuracy is not a valid proxy for sequential utility here. The result
+is a transfer signal, not a solved environment.

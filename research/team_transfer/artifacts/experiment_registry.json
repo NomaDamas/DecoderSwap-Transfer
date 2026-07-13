@@ -1,0 +1,97 @@
+{
+  "benchmark": {
+    "capability_dimension": 4,
+    "max_agents": 8,
+    "max_tasks": 5,
+    "primary_variant": "task-type one-hot removed",
+    "test_splits": [
+      "iid",
+      "size_small",
+      "size_large",
+      "capability_shift",
+      "task_composition",
+      "dropout",
+      "joint_ood"
+    ],
+    "train_team_sizes": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "compute": {
+    "device": "Vessl A100 sharded plus local CPU fallback",
+    "execution": "Vessl completed 25 shards; local rerun retained because the SSH endpoint closed before artifact retrieval",
+    "vessl_gpus": "4 x NVIDIA A100-SXM4 80GB",
+    "vessl_workers_per_gpu": 2
+  },
+  "experiment_id": "team-transfer-20260712-transport-decoder-swap",
+  "primary_raw_artifact": "results/raw_results_v5_auditable_noonehot.json",
+  "historical_failed_hypothesis": {
+    "method": "primitive_set",
+    "reason": "Four latent queries matched four task types; PMA/query-count and structured-decoder controls were missing."
+  },
+  "historical_baseline_artifact": "results/raw_results.json",
+  "historical_baselines": [
+    "fixed_id",
+    "independent",
+    "mean_pool",
+    "set_transformer_capacity",
+    "primitive_no_capability"
+  ],
+  "methods": [
+    "set_transformer",
+    "pma_2",
+    "pma_4",
+    "pma_8",
+    "transport_set"
+  ],
+  "protocol_controls": [
+    "independent decoder",
+    "external Sinkhorn decoder",
+    "Hungarian decoder",
+    "task-type one-hot removal",
+    "capability shuffle",
+    "capability noise",
+    "permutation equivariance"
+  ],
+  "selection": {
+    "criterion": "IID validation oracle-normalized utility",
+    "losing_candidate_metrics_retained": true,
+    "per_method_candidates": 3,
+    "pma_query_selection": "per seed using IID validation only",
+    "test_data_used_for_selection": false
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    41,
+    53
+  ],
+  "status": "completed",
+  "strengthening_experiments": [
+    {
+      "claim_impact": "Generic same-architecture Set pretraining does not explain the positive Environment B transfer signal; transport frozen exceeds Set frozen by +1.182 normalized return with descriptive interval [+0.597,+1.668].",
+      "command": "python3 -m research.team_transfer.run_sequential_transfer --device cpu --methods set_transfer_frozen set_transfer_finetune set_transfer_shuffled --seeds 11 23 37 41 53 --output research/team_transfer/results/same_architecture_transfer_20260713.json",
+      "experiment_id": "same-architecture-transfer-control-20260713",
+      "methods": [
+        "set_transfer_frozen",
+        "set_transfer_finetune",
+        "set_transfer_shuffled"
+      ],
+      "primary_raw_artifact": "results/same_architecture_transfer_20260713.json",
+      "analysis_artifact": "results/same_architecture_transfer_analysis_20260713.json",
+      "risk_target": "Missing same-architecture Environment B transfer control",
+      "seeds": [
+        11,
+        23,
+        37,
+        41,
+        53
+      ],
+      "status": "completed"
+    }
+  ]
+}

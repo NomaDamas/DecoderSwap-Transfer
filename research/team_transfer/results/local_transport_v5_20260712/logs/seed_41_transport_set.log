@@ -1,0 +1,5 @@
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+{"config": {"epochs": 32, "hidden": 64, "learning_rate": 0.002}, "iid_utility": 0.9729603565983524, "large_utility": 0.9339651866942894, "method": "transport_set", "seed": 41}

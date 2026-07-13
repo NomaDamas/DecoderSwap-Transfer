@@ -1,0 +1,12 @@
+Teams often change members, skills, and tasks. When researchers evaluate a
+learned team policy with a separate assignment algorithm bolted on, it is
+impossible to tell whether the policy itself learned to coordinate or the
+algorithm quietly fixed its mistakes. This work introduces a testing protocol
+that swaps that algorithm in and out, removes shortcut features, moves the
+frozen policy into a second, quite different sequential simulation, and
+scrambles the learned weights as a control. A policy that builds assignment
+competition into its own computation depends far less on the external
+algorithm and carries a modest, control-beating transfer signal into the
+second simulation, though the second task is far from solved. The results
+support a careful diagnostic and identify the controls needed before anyone
+claims generally transferable team intelligence.

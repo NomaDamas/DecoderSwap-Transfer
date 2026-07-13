@@ -1,0 +1,182 @@
+{
+  "campaign_task": {
+    "environment": "sequential",
+    "method": "scratch",
+    "seed": 41
+  },
+  "results": {
+    "device": "cpu",
+    "methods": [
+      "scratch"
+    ],
+    "output_schema_version": "sequential_transfer_v1",
+    "quick": false,
+    "results": [
+      {
+        "heldout_split_seed": 41013,
+        "metadata": {
+          "frozen_backbone": false,
+          "loaded_backbone_keys": [],
+          "method": "scratch"
+        },
+        "method": "scratch",
+        "offline_eval": {
+          "heldout": {
+            "action_accuracy": 0.7968154549598694,
+            "episode_return": 0.2964099943637848,
+            "failure_count": 2.8958332538604736,
+            "loss": 0.6205318570137024,
+            "replacement_count": 2.2291667461395264,
+            "task_completion": 0.2196180671453476
+          },
+          "train": {
+            "action_accuracy": 0.7403650879859924,
+            "episode_return": 0.3199964165687561,
+            "failure_count": 2.5416667461395264,
+            "loss": 0.6993970274925232,
+            "replacement_count": 2.0208332538604736,
+            "task_completion": 0.1961805671453476
+          }
+        },
+        "parameter_count": 127496,
+        "rollout_eval": {
+          "heldout": {
+            "action_accuracy": 0.5185601799775028,
+            "episode_return": -3.190411329269409,
+            "failure_count": 1.2708333730697632,
+            "normalized_return": -8.782478332519531,
+            "oracle_return": 0.3632700443267822,
+            "replacement_count": 0.90625,
+            "task_completion": 0.015625
+          },
+          "train": {
+            "action_accuracy": 0.47574497574497576,
+            "episode_return": -2.1146280765533447,
+            "failure_count": 0.9479166865348816,
+            "normalized_return": -278.59033203125,
+            "oracle_return": -0.007590457797050476,
+            "replacement_count": 0.7604166865348816,
+            "task_completion": 0.0407986082136631
+          }
+        },
+        "seed": 41,
+        "source_pretrain": {
+          "validation_action_accuracy": 0.7505720853805542,
+          "validation_loss": 0.7522713541984558
+        },
+        "train_split_seed": 41011,
+        "trainable_parameter_count": 127496
+      }
+    ],
+    "seeds": [
+      41
+    ],
+    "sequential_config": {
+      "batch_size": 32,
+      "epochs": 10,
+      "eval_episodes": 96,
+      "hidden": 64,
+      "learning_rate": 0.002,
+      "train_episodes": 320,
+      "weight_decay": 0.0001
+    },
+    "source_config": {
+      "batch_size": 128,
+      "epochs": 10,
+      "hidden": 64,
+      "learning_rate": 0.002,
+      "train_examples": 768,
+      "validation_examples": 192
+    },
+    "split_signature": {
+      "heldout": {
+        "agent_range": [
+          5,
+          8
+        ],
+        "failure_bias": 0.09,
+        "hidden_probability": 0.55,
+        "horizon": 7,
+        "name": "heldout",
+        "programs": [
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            2,
+            1,
+            3
+          ]
+        ]
+      },
+      "train": {
+        "agent_range": [
+          3,
+          7
+        ],
+        "failure_bias": 0.03,
+        "hidden_probability": 0.35,
+        "horizon": 6,
+        "name": "train",
+        "programs": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    "summary": {
+      "scratch": {
+        "mean_heldout_normalized_return": -8.782478332519531,
+        "mean_train_normalized_return": -278.59033203125,
+        "std_heldout_normalized_return": 0.0
+      }
+    }
+  },
+  "status": "completed"
+}

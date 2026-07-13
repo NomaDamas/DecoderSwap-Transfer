@@ -1,0 +1,59 @@
+\section{Introduction}
+
+Multi-agent systems routinely separate prediction from coordination. A learned
+policy produces scores or preferences, and a structured decoder converts them
+into a feasible joint decision
+\citep{amos2017optnet,vlastelica2020differentiation,wilder2019melding,mandi2023decisionfocused}.
+This decomposition is useful, but it creates an
+evaluation ambiguity: final utility does not reveal whether coordination was
+represented by the policy or supplied afterward by the decoder.
+
+Consider three agents that independently prefer the same task. Their raw
+outputs contain a collision. A Hungarian matcher can nevertheless assign the
+three agents to distinct tasks and return high utility. The system succeeds,
+but the representation has not demonstrated collision-aware coordination.
+This distinction matters whenever a learned component is claimed to generalize
+to new team sizes, capabilities, or task compositions. A decoder can repair
+familiar collisions while concealing a representation that fails when the
+interface, team configuration, or downstream decision rule changes.
+
+We study the scientific attribution question:
+\begin{quote}
+\emph{How can an evaluation falsify the claim that coordination lives in a
+learned team representation rather than in an external assignment solver?}
+\end{quote}
+Our answer is \emph{DecoderSwap-Transfer}. Instead of treating the full
+policy--decoder pipeline as one model, the protocol holds the learned score map
+fixed and changes the decoder. It then removes input shortcuts, freezes model
+selection before held-out configuration shifts, transfers the encoder to a
+different sequential action interface, and compares against destructive
+controls. Each test targets a specific alternative explanation.
+
+The protocol is motivated by a broader methodological concern. Learned
+components increasingly sit beside planners, optimizers, safety layers, and
+search procedures. These external components may be desirable at deployment,
+but they should not be counted as evidence that the learned representation
+internalized the structure they enforce. DecoderSwap-Transfer therefore audits
+attribution; it does not argue that structured solvers should be removed.
+
+Our contributions are:
+\begin{itemize}
+  \item \textbf{A measurable attribution criterion.} The
+        Hungarian-minus-independent gap $\Delta_{\mathrm{H-I}}$ quantifies how
+        much utility one external assignment repair adds to fixed policy
+        scores. High independent utility and a small gap are jointly required.
+  \item \textbf{A four-part falsification protocol.} Decoder swaps, shortcut
+        removal under frozen held-out shifts, cross-environment frozen
+        transfer, and shuffled-source/capability controls target solver repair,
+        leakage, warm starts, and capability shortcuts respectively.
+  \item \textbf{A controlled empirical diagnosis.} Generic set attention
+        outsources 0.182 joint-shift utility to Hungarian matching, while a
+        parameter-matched transport-normalized policy reduces the gap to 0.056.
+        Frozen transfer carries a positive return signal into a materially
+        different sequential environment, but low completion prevents a broad
+        transfer claim.
+\end{itemize}
+
+The intended result is not a leaderboard winner. It is a stricter standard for
+what evidence must survive before a paper attributes coordinated behavior to a
+learned representation.

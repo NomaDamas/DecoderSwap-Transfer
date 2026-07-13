@@ -1,0 +1,35 @@
+\section{Limitations and Conclusion}
+The strongest structural objection is circularity: the Environment~A oracle is
+one-to-one assignment, and the winning instantiation encodes exactly that
+constraint. The protocol's conclusions do not depend on which model wins---the
+decoder-reliance measurements of the baselines and the shuffled-source
+transfer control stand regardless---but the transport policy's advantage on
+this benchmark family is evidence that the protocol discriminates, not that
+transport normalization is generally superior. The comparison remains a
+representation-plus-training bottleneck, not encoder-only causality.
+
+Environment~A is supervised pairwise assignment with exactly observed
+capabilities. Its seven seen and four held-out composition tuples are small
+and hand-authored, task count can covary with team size, and dropout removes
+the strongest assigned agent rather than a random one. It has no temporal
+credit assignment, communication, language grounding, task synergy, or
+opponent. Five seeds with descriptive paired bootstrap intervals provide weak
+uncertainty evidence. Sinkhorn normalization predictably discourages
+collisions, so the result is no evidence of a new matching algorithm, and the
+external Sinkhorn decoder's occasional advantage is consistent with
+score/oracle mismatch rather than a stronger solver.
+
+Environment~B remains oracle imitation, not online MARL. Its completion rate
+is low, and a centralized specialist, faithful CASH reproduction, and
+sample-efficiency curves are absent, so no broad transfer claim is made. All
+retained raw artifacts are local CPU executions; a completed remote GPU
+campaign whose outputs could not be retrieved is not cited as provenance.
+
+Within these boundaries the experiments support two narrow conclusions:
+transport normalization inside the trainable computation moves coordination
+into the policy outputs, reducing dependence on an external matching decoder
+across controlled team-configuration shifts; and the same pretrained encoder
+carries a held-out return signal, distinguishable from a warm start, into one
+materially different sequential environment. Online MARL, a faithful
+capability-hypernetwork baseline, and higher absolute downstream success are
+required before any broader claim.

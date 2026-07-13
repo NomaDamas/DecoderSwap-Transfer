@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decoderswap-transfer"
+version = "0.1.0"
+description = "Standalone DecoderSwap-Transfer research artifact"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.7",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "torch>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "research/team_transfer",
+  "paper_harness",
+]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["research*", "paper_harness*"]
+namespaces = true

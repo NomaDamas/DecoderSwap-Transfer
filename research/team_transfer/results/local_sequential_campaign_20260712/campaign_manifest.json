@@ -1,0 +1,261 @@
+{
+  "completed_tasks": [
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 53
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 53
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 53
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 53
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 53
+    }
+  ],
+  "device": "cpu",
+  "failures": [],
+  "gpus": 4,
+  "status": "completed",
+  "tasks": [
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 11
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 23
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 37
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 41
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_frozen",
+      "seed": 53
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_finetune",
+      "seed": 53
+    },
+    {
+      "environment": "sequential",
+      "method": "transfer_shuffled",
+      "seed": 53
+    },
+    {
+      "environment": "sequential",
+      "method": "scratch",
+      "seed": 53
+    },
+    {
+      "environment": "sequential",
+      "method": "capability_ablated",
+      "seed": 53
+    }
+  ],
+  "workers_per_gpu": 2
+}

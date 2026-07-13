@@ -1,0 +1,7 @@
+multi-agent learning
+evaluation methodology
+set representation
+assignment
+Sinkhorn normalization
+compositional generalization
+transfer

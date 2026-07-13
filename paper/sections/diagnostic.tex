@@ -1,0 +1,64 @@
+\section{The DecoderSwap-Transfer Protocol}
+A team policy factors into a score map and a decoder. The representation under
+test, $f$, maps an unordered team $C$ and task set $D$ to scores
+$S\in\mathrm{R}^{N\times(M+1)}$ over $M$ tasks plus a private idle option; a
+decoder $d$ turns $S$ into an assignment. We audit $f$ with three decoders:
+independent per-agent argmax $d_{\mathrm{I}}$, external Sinkhorn balancing of
+$S$ before argmax $d_{\mathrm{S}}$, and Hungarian one-to-one matching on $S$,
+$d_{\mathrm{H}}$. None accesses the oracle, so their oracle-normalized
+ordering can differ. Let $U(f,d,s)$ denote achieved utility divided by exact
+oracle utility on evaluation split $s$. The protocol has four tests.
+
+\textbf{T1: decoder reliance.} The swap gap
+\[
+\Delta_{\mathrm{H-I}}(f,s)=U(f,d_{\mathrm{H}},s)-U(f,d_{\mathrm{I}},s)
+\]
+measures utility supplied by external assignment repair. $f$ internalizes
+coordination on $s$ only if $U(f,d_{\mathrm{I}},s)$ is high \emph{and}
+$\Delta_{\mathrm{H-I}}$ is small; a large gap falsifies the claim because
+coordination then lives in the solver.
+
+\textbf{T2: shortcut removal under configuration shift.} Task-type identifiers
+are deleted from all observations, and evaluation uses frozen held-out shifts
+of team size, capabilities, task composition, agent dropout, and their joint
+combination. This falsifies type-shortcut and split-leakage explanations.
+
+\textbf{T3: frozen semantic transfer.} The encoder of $f$ is frozen and only a
+downstream head is trained in a second environment with different observation
+and action semantics. The transfer claim is falsified if frozen performance
+does not exceed training from scratch.
+
+\textbf{T4: destructive controls.} (a) \emph{Shuffled-source transfer}
+permutes the pretrained weights and repeats the identical downstream training;
+if it matches frozen transfer, the ``transfer'' is a generic warm start rather
+than reused structure. (b) \emph{Capability interventions} separate input
+corruption, scored against the original truth (sensitivity), from a relabeled
+counterfactual world whose labels and oracle are recomputed after capability
+noise (a robustness stress test, not causal identification).
+
+A representation-transfer claim survives only if all four tests pass. The
+protocol is model-agnostic: any encoder that produces score maps can be
+audited without retraining it.
+
+\paragraph{Environment A: exact-assignment diagnostic.}
+An instance contains an unordered team $C=\{c_i\}_{i=1}^{N}$,
+$c_i\in[0,1]^4$, and tasks $D=\{(d_j,p_j)\}_{j=1}^{M}$; models observe only
+capability demand $d_j$ and priority $p_j$. The exact oracle maximizes
+\begin{equation}
+u_{ij}=p_j\left[c_i^\top d_j+
+0.35\sum\nolimits_k\min(c_{ik},d_{jk})\right]
+\end{equation}
+under one-agent/one-task matching; unassigned agents idle. Training uses
+$N\in\{3,\dots,6\}$ and seven task compositions. Tests cover IID, $N=2$,
+unseen $N\in\{7,8\}$, specialist capabilities, four held-out compositions,
+removal of a strong assigned agent, and a joint split combining large teams,
+specialists, held-out compositions, and removal. Each split uses 500 fresh
+examples and five seeds. We report oracle-normalized utility, task completion,
+collision rate, and assignment accuracy.
+
+\paragraph{Environment B: sequential stress test.}
+The second environment is vectorized and materially different: variable team
+sizes, partially visible tasks, a recurrent horizon, task-slot plus
+scan/stabilize/idle actions, and stochastic mid-episode agent failure with
+replacement. Policies are trained by low-data imitation of a sequential
+oracle; it instantiates T3 and T4(a).

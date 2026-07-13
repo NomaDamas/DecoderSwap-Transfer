@@ -1,0 +1,41 @@
+\section{Limitations and Conclusion}
+
+The strongest structural objection is circularity. Environment A uses a
+one-to-one assignment oracle, and the best demonstration model explicitly
+encodes a transport constraint. Its advantage therefore does not establish
+that transport normalization is generally superior. The protocol-level
+measurements remain informative because decoder reliance is also measured for
+the baselines and transfer is tested against shuffled weights, but encoder-only
+causality is not isolated.
+
+Environment A is supervised, static, pairwise, and synthetic. The seven seen
+and four held-out composition tuples are hand-authored, task count can covary
+with team size, and dropout removes a strong assigned agent rather than a
+random agent. The setting omits temporal credit assignment, communication,
+language grounding, task synergy, and opponents. Coordination is measured
+through oracle-normalized utility, completion, collision rate, and assignment
+accuracy; direct structural metrics such as mutual-exclusion consistency or
+agent--task counterfactual sensitivity are not reported. The motivating claim
+that published team evaluations commonly rely on decoder repair rests on the
+cited solver-integration literature, not on a systematic prevalence audit.
+
+Environment B is sequential and partially observed but uses oracle imitation,
+not online MARL. Completion is below 0.08, so paired return differences are
+measured in a regime where no method performs the downstream task well.
+Missing controls include a centralized specialist, faithful CASH reproduction,
+frozen/shuffled/fine-tuned transfer of a same-capacity Set encoder---so the
+transfer signal is currently distinguished from shuffled weights, not from
+alternative trained source representations---and learning curves across
+multiple downstream data budgets. Five seeds and descriptive bootstrap
+intervals provide limited uncertainty evidence. The reported artifacts are
+local CPU runs; an unretrieved remote GPU campaign is not evidence.
+
+Within these boundaries, two conclusions are supported. First, transport
+normalization inside the trainable computation can move assignment structure
+into policy outputs and reduce reliance on an external matcher under controlled
+team-configuration shifts. Second, the same pretrained encoder carries a
+paired held-out return signal into one materially different sequential
+environment that is distinguishable from shuffled initialization. Stronger
+baselines, at least ten preregistered paired seeds, a benchmark whose oracle is
+not one-to-one assignment (many-to-one or temporal coordination), and
+successful downstream behavior are required before broader claims.

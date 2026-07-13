@@ -1,0 +1,122 @@
+[
+  {
+    "id": "real_world_solver_confounds",
+    "question": "How often do published team-policy evaluations rely on a structured decoder that can repair collisions?",
+    "kind": "literature",
+    "impact": 5,
+    "uncertainty": 5,
+    "falsifiability": 4,
+    "cost": 2,
+    "proposed_evidence": "Systematic literature sample with decoder taxonomy and claim-attribution audit."
+  },
+  {
+    "id": "bias_mismatched_environment",
+    "question": "Does decoder reliance persist when the benchmark oracle is not one-to-one assignment?",
+    "kind": "experiment",
+    "impact": 5,
+    "uncertainty": 5,
+    "falsifiability": 5,
+    "cost": 4,
+    "proposed_evidence": "Construct a many-to-one or temporal coordination task whose oracle does not match transport normalization."
+  },
+  {
+    "id": "faithful_cash_baseline",
+    "question": "Does the protocol distinguish Transport from a faithful capability-aware hypernetwork baseline?",
+    "kind": "baseline",
+    "impact": 5,
+    "uncertainty": 4,
+    "falsifiability": 5,
+    "cost": 4,
+    "proposed_evidence": "Reproduce CASH under matched observations, capacity, selection budget, seeds, and decoder swaps."
+  },
+  {
+    "id": "same_architecture_transfer",
+    "question": "Is the Environment B transfer signal specific to source representation rather than architecture or capacity?",
+    "kind": "ablation",
+    "impact": 5,
+    "uncertainty": 4,
+    "falsifiability": 5,
+    "cost": 3,
+    "proposed_evidence": "Transfer a same-capacity Set encoder with frozen, shuffled, and fine-tuned controls."
+  },
+  {
+    "id": "sample_efficiency",
+    "question": "Does frozen transfer improve the learning curve rather than only one terminal checkpoint?",
+    "kind": "experiment",
+    "impact": 4,
+    "uncertainty": 4,
+    "falsifiability": 5,
+    "cost": 3,
+    "proposed_evidence": "Report return and completion at multiple downstream data budgets with paired seeds."
+  },
+  {
+    "id": "seed_stability",
+    "question": "Do the paired effects remain stable beyond five seeds?",
+    "kind": "statistics",
+    "impact": 4,
+    "uncertainty": 4,
+    "falsifiability": 5,
+    "cost": 3,
+    "proposed_evidence": "Increase to at least ten paired seeds and preregister confirmatory intervals."
+  },
+  {
+    "id": "direct_coordination_metric",
+    "question": "Can coordination attribution be measured without relying only on oracle-normalized utility?",
+    "kind": "metric",
+    "impact": 4,
+    "uncertainty": 4,
+    "falsifiability": 4,
+    "cost": 2,
+    "proposed_evidence": "Add collision topology, mutual exclusion consistency, and agent-task counterfactual sensitivity."
+  },
+  {
+    "id": "causal_capability_intervention",
+    "question": "Does the learned representation causally encode capability-to-role structure?",
+    "kind": "intervention",
+    "impact": 4,
+    "uncertainty": 5,
+    "falsifiability": 5,
+    "cost": 4,
+    "proposed_evidence": "Intervene on latent capability channels while holding task truth fixed and test selective behavioral effects."
+  },
+  {
+    "id": "scaling_behavior",
+    "question": "How does decoder reliance change with team size and task density beyond N=8?",
+    "kind": "scaling",
+    "impact": 3,
+    "uncertainty": 4,
+    "falsifiability": 4,
+    "cost": 3,
+    "proposed_evidence": "Evaluate controlled size and density sweeps with compute-normalized models."
+  },
+  {
+    "id": "domain_transfer",
+    "question": "Does the attribution protocol reveal hidden solver dependence in a real simulator such as robotics, drones, logistics, or football?",
+    "kind": "application",
+    "impact": 5,
+    "uncertainty": 5,
+    "falsifiability": 4,
+    "cost": 5,
+    "proposed_evidence": "Apply decoder swaps and destructive controls to one domain-specific learned coordination pipeline."
+  },
+  {
+    "id": "centralized_specialist",
+    "question": "Is a centralized specialist stronger than the factorized policy-decoder systems under the same information?",
+    "kind": "baseline",
+    "impact": 4,
+    "uncertainty": 4,
+    "falsifiability": 5,
+    "cost": 4,
+    "proposed_evidence": "Train a centralized joint-action policy with matched data and report utility, collisions, and transfer."
+  },
+  {
+    "id": "decoder_family_robustness",
+    "question": "Is the reliance conclusion robust to decoders beyond independent, Sinkhorn, and Hungarian?",
+    "kind": "ablation",
+    "impact": 3,
+    "uncertainty": 3,
+    "falsifiability": 4,
+    "cost": 2,
+    "proposed_evidence": "Evaluate greedy matching, auction assignment, and capacity-constrained variants."
+  }
+]

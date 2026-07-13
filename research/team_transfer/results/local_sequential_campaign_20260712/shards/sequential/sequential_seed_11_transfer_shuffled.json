@@ -1,0 +1,216 @@
+{
+  "campaign_task": {
+    "environment": "sequential",
+    "method": "transfer_shuffled",
+    "seed": 11
+  },
+  "results": {
+    "device": "cpu",
+    "methods": [
+      "transfer_shuffled"
+    ],
+    "output_schema_version": "sequential_transfer_v1",
+    "quick": false,
+    "results": [
+      {
+        "heldout_split_seed": 11013,
+        "metadata": {
+          "loaded_backbone_keys": [
+            "type_embedding",
+            "agent_encoder.0.weight",
+            "agent_encoder.0.bias",
+            "agent_encoder.2.weight",
+            "agent_encoder.2.bias",
+            "task_encoder.0.weight",
+            "task_encoder.0.bias",
+            "task_encoder.2.weight",
+            "task_encoder.2.bias",
+            "encoder.layers.0.self_attn.in_proj_weight",
+            "encoder.layers.0.self_attn.in_proj_bias",
+            "encoder.layers.0.self_attn.out_proj.weight",
+            "encoder.layers.0.self_attn.out_proj.bias",
+            "encoder.layers.0.linear1.weight",
+            "encoder.layers.0.linear1.bias",
+            "encoder.layers.0.linear2.weight",
+            "encoder.layers.0.linear2.bias",
+            "encoder.layers.0.norm1.weight",
+            "encoder.layers.0.norm1.bias",
+            "encoder.layers.0.norm2.weight",
+            "encoder.layers.0.norm2.bias",
+            "encoder.layers.1.self_attn.in_proj_weight",
+            "encoder.layers.1.self_attn.in_proj_bias",
+            "encoder.layers.1.self_attn.out_proj.weight",
+            "encoder.layers.1.self_attn.out_proj.bias",
+            "encoder.layers.1.linear1.weight",
+            "encoder.layers.1.linear1.bias",
+            "encoder.layers.1.linear2.weight",
+            "encoder.layers.1.linear2.bias",
+            "encoder.layers.1.norm1.weight",
+            "encoder.layers.1.norm1.bias",
+            "encoder.layers.1.norm2.weight",
+            "encoder.layers.1.norm2.bias"
+          ],
+          "method": "transfer_shuffled",
+          "shuffled_source_control": true
+        },
+        "method": "transfer_shuffled",
+        "offline_eval": {
+          "heldout": {
+            "action_accuracy": 0.7883769273757935,
+            "episode_return": 0.14043627679347992,
+            "failure_count": 3.0520832538604736,
+            "loss": 0.6331141591072083,
+            "replacement_count": 2.3645832538604736,
+            "task_completion": 0.2135416716337204
+          },
+          "train": {
+            "action_accuracy": 0.7387005686759949,
+            "episode_return": 0.277660995721817,
+            "failure_count": 2.3854167461395264,
+            "loss": 0.6998721361160278,
+            "replacement_count": 1.8125,
+            "task_completion": 0.1935763955116272
+          }
+        },
+        "parameter_count": 127496,
+        "rollout_eval": {
+          "heldout": {
+            "action_accuracy": 0.5169642857142858,
+            "episode_return": -3.4473283290863037,
+            "failure_count": 1.6770833730697632,
+            "normalized_return": -8.661823272705078,
+            "oracle_return": 0.3979910612106323,
+            "replacement_count": 0.96875,
+            "task_completion": 0.03593750298023224
+          },
+          "train": {
+            "action_accuracy": 0.5127388535031847,
+            "episode_return": -1.8111673593521118,
+            "failure_count": 1.375,
+            "normalized_return": -8.116623878479004,
+            "oracle_return": 0.22314293682575226,
+            "replacement_count": 1.0104166269302368,
+            "task_completion": 0.09375
+          }
+        },
+        "seed": 11,
+        "source_pretrain": {
+          "validation_action_accuracy": 0.7645687460899353,
+          "validation_loss": 0.737913191318512
+        },
+        "train_split_seed": 11011,
+        "trainable_parameter_count": 127496
+      }
+    ],
+    "seeds": [
+      11
+    ],
+    "sequential_config": {
+      "batch_size": 32,
+      "epochs": 10,
+      "eval_episodes": 96,
+      "hidden": 64,
+      "learning_rate": 0.002,
+      "train_episodes": 320,
+      "weight_decay": 0.0001
+    },
+    "source_config": {
+      "batch_size": 128,
+      "epochs": 10,
+      "hidden": 64,
+      "learning_rate": 0.002,
+      "train_examples": 768,
+      "validation_examples": 192
+    },
+    "split_signature": {
+      "heldout": {
+        "agent_range": [
+          5,
+          8
+        ],
+        "failure_bias": 0.09,
+        "hidden_probability": 0.55,
+        "horizon": 7,
+        "name": "heldout",
+        "programs": [
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            2,
+            1,
+            3
+          ]
+        ]
+      },
+      "train": {
+        "agent_range": [
+          3,
+          7
+        ],
+        "failure_bias": 0.03,
+        "hidden_probability": 0.35,
+        "horizon": 6,
+        "name": "train",
+        "programs": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    "summary": {
+      "transfer_shuffled": {
+        "mean_heldout_normalized_return": -8.661823272705078,
+        "mean_train_normalized_return": -8.116623878479004,
+        "std_heldout_normalized_return": 0.0
+      }
+    }
+  },
+  "status": "completed"
+}

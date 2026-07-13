@@ -1,0 +1,8 @@
+{
+  "device": "cpu",
+  "execution_label": "local-cpu-fallback",
+  "gpus": 4,
+  "shards": 25,
+  "status": "completed",
+  "workers_per_gpu": 2
+}

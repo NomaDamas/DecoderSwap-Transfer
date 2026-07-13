@@ -1,0 +1,10 @@
+claim,evidence,artifact,status
+Transport reduces external-decoder reliance,"Independent, external Sinkhorn, and Hungarian utility over five paired seeds","research/team_transfer/results/summary_v2.json; paper/tables/decoder_v2_table.tex",supported within synthetic benchmark
+Effect survives PMA query control,"PMA-2/4/8 and three configs selected by IID validation","research/team_transfer/results/raw_results_v5_auditable_noonehot.json",supported
+Effect survives task-type shortcut removal,"Primary training and tests zero task-type one-hot","research/team_transfer/results/raw_results_v5_auditable_noonehot.json",supported
+Transport independent beats Set Hungarian on joint OOD,"Mean +0.052; paired bootstrap interval [+0.018,+0.092]","research/team_transfer/results/paired_effects_v2.json",supported on joint OOD only; Size-L remains inconclusive
+Policy remains effective under a relabeled capability world,"Noise capabilities and recompute labels/oracle","research/team_transfer/results/raw_results_v5_auditable_noonehot.json",stress-test evidence only; not direct policy-adaptation or causal evidence
+Shared representation causes transfer,"Encoder-only causal ablation across environments",none,unsupported
+Sequential MARL or football transfer,"Second materially different sequential environment",none,unsupported
+Frozen representation improves Environment B held-out return,"Frozen/fine-tuned/scratch/shuffled paired five-seed campaign","research/team_transfer/results/local_sequential_campaign_20260712; research/team_transfer/results/sequential_analysis_20260712.json",partial; positive return signal but low completion and no sample-efficiency curve
+Latent intervention changes relevant behavior selectively,"Pre-registered Environment B intervention with irrelevant-behavior control","configs/splits/environment_b.json",blocked pending validated sequential runner and campaign results

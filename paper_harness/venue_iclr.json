@@ -1,0 +1,41 @@
+{
+  "venue": "ICLR",
+  "target_cycle": "2027-preparation",
+  "policy_baseline": "ICLR 2026 official rules until ICLR 2027 rules are published",
+  "official_sources": {
+    "author_guide": "https://iclr.cc/Conferences/2026/AuthorGuide",
+    "reviewer_guide": "https://iclr.cc/Conferences/2026/ReviewerGuide",
+    "template": "https://github.com/ICLR/Master-Template/raw/master/iclr2026.zip",
+    "code_of_ethics": "https://iclr.cc/public/CodeOfEthics"
+  },
+  "submission": {
+    "main_text_pages": 9,
+    "rebuttal_camera_ready_pages": 10,
+    "double_blind": true,
+    "references_unlimited": true,
+    "appendix_unlimited": true,
+    "ethics_statement_recommended": true,
+    "reproducibility_statement_recommended": true,
+    "significant_llm_usage_disclosure_required": true
+  },
+  "review_questions": [
+    "What specific problem does the paper tackle?",
+    "Is the approach well motivated and well placed in the literature?",
+    "Do the experiments and analysis support every claim with scientific rigor?",
+    "Does the work contribute new, relevant, and impactful knowledge to ICLR?"
+  ],
+  "quality_dimensions": [
+    "clarity",
+    "technical correctness",
+    "experimental rigor",
+    "reproducibility",
+    "novel findings",
+    "significance",
+    "ethics"
+  ],
+  "model_review": {
+    "provider_cli": "claude",
+    "model": "claude-fable-5",
+    "effort": "xhigh"
+  }
+}
