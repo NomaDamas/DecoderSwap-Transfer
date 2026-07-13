@@ -8,6 +8,8 @@ source TactiCall worktree.
 - Work only on DecoderSwap/team-transfer research code, configs, retained
   structured results, papers, OpenReview metadata, reviews, reports, and
   reproducibility tooling.
+- OMX is disabled. Never create or write `.omx/`; use `docs/context/`,
+  `docs/plans/`, and explicit artifact directories instead.
 - Do not copy or reintroduce TactiCall game code, GRF code, macOS app code,
   Node/client code, caches, build intermediates, secrets, credentials, SSH
   connection material, or model weights.
